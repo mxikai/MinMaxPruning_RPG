@@ -1,0 +1,8 @@
+out/
+build/
+nbproject/private/
+*.class
+.idea/
+*.iml
+.DS_Store
+sources.txt
