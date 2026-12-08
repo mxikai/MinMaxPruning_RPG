@@ -13,6 +13,7 @@ import javax.swing.Timer;
 
 import rpg.scenes.Scene;
 import rpg.scenes.TitleScene;
+import rpg.ui.Ui;
 
 /**
  * The game loop and the screen.
@@ -87,6 +88,7 @@ public class Game extends JPanel {
 
     /** Draw the current scene onto the small 320x240 screen image. */
     public BufferedImage renderFrame() {
+        Ui.beginFrame();
         Graphics2D g = screen.createGraphics();
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_OFF);
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
@@ -97,12 +99,25 @@ public class Game extends JPanel {
         return screen;
     }
 
-    @Override
+        @Override
     protected void paintComponent(Graphics g) {
         super.paintComponent(g);
         BufferedImage frame = renderFrame();
         Graphics2D g2 = (Graphics2D) g;
         g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
         g2.drawImage(frame, 0, 0, getWidth(), getHeight(), null);
+        Ui.flushText(g2, SCALE); // text goes on top, at full resolution
+    }
+
+    /** The whole screen (art + text) as a 960x720 image. Handy for screenshots. */
+    public BufferedImage screenshot() {
+        BufferedImage frame = renderFrame();
+        BufferedImage big = new BufferedImage(WIDTH * SCALE, HEIGHT * SCALE, BufferedImage.TYPE_INT_RGB);
+        Graphics2D g2 = big.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
+        g2.drawImage(frame, 0, 0, big.getWidth(), big.getHeight(), null);
+        Ui.flushText(g2, SCALE);
+        g2.dispose();
+        return big;
     }
 }

@@ -46,13 +46,13 @@ public class TitleScene extends Scene {
             g.fillRect(x, y, 1, 1);
         }
 
-        Art.hollowKing(g, 160, 70, ticks, false, false);
+        Art.larry(g, 160, 56, ticks, false);
 
-        Ui.centered(g, "CROWN OF THE", 160, 128, Ui.FONT, Ui.GREY);
-        Ui.centered(g, "HOLLOW KING", 160, 140, Ui.BIG, Color.WHITE);
+        Ui.centered(g, "PURRVOLUTION", 160, 136, Ui.BIG, Color.WHITE);
+        Ui.centered(g, "a Minimax RPG", 160, 158, Ui.SMALL, Ui.GREY);
 
         for (int i = 0; i < OPTIONS.length; i++) {
-            int y = 176 + i * 14;
+            int y = 180 + i * 13;
             boolean sel = i == selected;
             Ui.centered(g, OPTIONS[i], 160, y, Ui.FONT, sel ? Ui.YELLOW : Color.WHITE);
             if (sel) {

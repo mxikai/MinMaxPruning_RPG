@@ -213,6 +213,105 @@ public final class Art {
         g.fillRect(cx - 8, cy - 4, 16, 2);
     }
 
+        // ------------------------------------------------------------------
+    // Larry, the final boss
+    // ------------------------------------------------------------------
+
+    private static final Color LARRY_FUR = new Color(22, 18, 30);
+    private static final Color LARRY_FUR_LIGHT = new Color(48, 40, 62);
+    private static final Color LARRY_OUTLINE = new Color(170, 160, 190);
+    private static final Color LARRY_EYE = new Color(205, 215, 120);
+    private static final Color LARRY_CAPE = new Color(130, 20, 40);
+
+    /**
+     * Larry: a black cat with huge sideways ears and a flat, unimpressed stare.
+     * He's drawn twice: first slightly bigger in a pale colour (the outline,
+     * so a black cat shows up on a black battle screen), then in black on top.
+     * (cx, cy) = the middle of his face.
+     */
+    public static void larry(Graphics2D g, int cx, int cy, int t, boolean angry) {
+        int y = cy + (int) Math.round(Math.sin(t * 0.05) * 2);
+
+        // outline pass, then fur pass
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dy = -1; dy <= 1; dy++) {
+                if (dx != 0 || dy != 0) {
+                    larrySilhouette(g, cx + dx, y + dy, LARRY_OUTLINE);
+                }
+            }
+        }
+        larrySilhouette(g, cx, y, LARRY_FUR);
+
+        // royal cape over the shoulders + gold chain of office
+        g.setColor(LARRY_CAPE);
+        g.fillPolygon(new int[] {cx - 34, cx + 34, cx + 26, cx - 26},
+                new int[] {y + 68, y + 68, y + 26, y + 26}, 4);
+        g.setColor(LARRY_FUR);
+        g.fillPolygon(new int[] {cx - 12, cx + 12, cx}, new int[] {y + 26, y + 26, y + 50}, 3);
+        g.setColor(Ui.YELLOW);
+        g.drawArc(cx - 14, y + 14, 28, 22, 200, 140);
+        g.fillOval(cx - 4, y + 32, 8, 8);
+
+        // inner ears
+        g.setColor(LARRY_FUR_LIGHT);
+        g.fillPolygon(new int[] {cx - 24, cx - 36, cx - 14}, new int[] {y - 10, y - 36, y - 18}, 3);
+        g.fillPolygon(new int[] {cx + 24, cx + 36, cx + 14}, new int[] {y - 10, y - 36, y - 18}, 3);
+
+        // eyes: pale yellow-green with thin slit pupils
+        g.setColor(LARRY_EYE);
+        g.fillOval(cx - 15, y - 7, 11, 9);
+        g.fillOval(cx + 4, y - 7, 11, 9);
+        g.setColor(Color.BLACK);
+        g.fillRect(cx - 10, y - 6, 2, 7);
+        g.fillRect(cx + 9, y - 6, 2, 7);
+        g.setColor(Color.WHITE);
+        g.fillRect(cx - 13, y - 5, 1, 1);
+        g.fillRect(cx + 6, y - 5, 1, 1);
+        // heavy, unimpressed eyelids
+        g.setColor(LARRY_FUR);
+        g.fillRect(cx - 16, y - 8, 13, 3);
+        g.fillRect(cx + 3, y - 8, 13, 3);
+        if (angry) {
+            g.setColor(Ui.RED);
+            g.drawLine(cx - 16, y - 10, cx - 5, y - 7);
+            g.drawLine(cx + 15, y - 10, cx + 4, y - 7);
+        }
+
+        // nose + slightly open mouth
+        g.setColor(LARRY_FUR_LIGHT);
+        g.fillPolygon(new int[] {cx - 3, cx + 3, cx}, new int[] {y + 4, y + 4, y + 7}, 3);
+        g.setColor(new Color(90, 50, 70));
+        g.fillOval(cx - 3, y + 9, 6, 4);
+
+        // whiskers
+        g.setColor(new Color(120, 115, 135));
+        g.drawLine(cx - 8, y + 7, cx - 26, y + 4);
+        g.drawLine(cx - 8, y + 9, cx - 26, y + 11);
+        g.drawLine(cx + 8, y + 7, cx + 26, y + 4);
+        g.drawLine(cx + 8, y + 9, cx + 26, y + 11);
+
+        // small tilted crown between the ears
+        g.setColor(Ui.YELLOW);
+        g.fillPolygon(new int[] {cx - 9, cx - 9, cx - 5, cx, cx + 5, cx + 9, cx + 9},
+                new int[] {y - 18, y - 26, y - 22, y - 28, y - 22, y - 26, y - 18}, 7);
+        g.setColor(Ui.RED);
+        g.fillRect(cx - 1, y - 23, 2, 2);
+    }
+
+    /** Larry's shape in one colour: ears, head, neck and body. */
+    private static void larrySilhouette(Graphics2D g, int cx, int y, Color c) {
+        g.setColor(c);
+        // big ears sticking out sideways, like his photo
+        g.fillPolygon(new int[] {cx - 20, cx - 40, cx - 8}, new int[] {y - 6, y - 40, y - 20}, 3);
+        g.fillPolygon(new int[] {cx + 20, cx + 40, cx + 8}, new int[] {y - 6, y - 40, y - 20}, 3);
+        // head: wide at the cheeks, narrower at the chin
+        g.fillOval(cx - 24, y - 22, 48, 38);
+        g.fillOval(cx - 15, y - 2, 30, 20);
+        // neck + body
+        g.fillRect(cx - 10, y + 12, 20, 16);
+        g.fillOval(cx - 26, y + 22, 52, 50);
+    }
+    
     // ------------------------------------------------------------------
     // Scenery
     // ------------------------------------------------------------------
@@ -263,8 +362,7 @@ public final class Art {
         g.drawRect(x + w - 16, y + roofH + 6, 10, 8);
         // sign
         if (sign != null) {
-            g.setFont(Ui.SMALL);
-            int sw = g.getFontMetrics().stringWidth(sign) + 6;
+            int sw = Ui.width(g, sign, Ui.SMALL) + 6;
             int sx = x + w / 2 - sw / 2;
             int sy = y + roofH + 2;
             g.setColor(new Color(110, 70, 35));

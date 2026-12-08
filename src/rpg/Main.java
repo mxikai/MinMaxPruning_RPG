@@ -8,7 +8,7 @@ public class Main {
 
     public static void main(String[] args) {
         SwingUtilities.invokeLater(() -> {
-            JFrame frame = new JFrame("Crown of the Hollow King");
+            JFrame frame = new JFrame("Purrvolution");
             Game game = new Game();
             frame.add(game);
             frame.pack();
