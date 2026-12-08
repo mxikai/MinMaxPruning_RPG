@@ -456,7 +456,7 @@ public class MapScene extends Scene {
             boss |= rules.cats[i].isBoss();
         }
         int avgLevel = Math.max(1, totalLevel / foes);
-        int exp = sparring ? 15 * avgLevel : boss ? 100 * avgLevel : 25 * avgLevel;
+        int exp = sparring ? 25 * avgLevel : boss ? 150 * avgLevel : 40 * avgLevel;
         int cap = World.CITY_MAX_LEVEL[Math.max(1, map.city)];
         for (Member m : save.party) {
             if (m.hp > 0 && !(sparring && m.level >= cap)) {
@@ -587,8 +587,12 @@ public class MapScene extends Scene {
                 GameMap.Npc n = map.npcs.get(o[1]);
                 boolean boss = n.kind.equals("boss");
                 drawWalker(g, n.name, n.x * T - camX + T / 2, n.y * T - camY + T, false, null);
-                if (boss) {
-                    Ui.text(g, "!", n.x * T - camX + 6, n.y * T - camY - 14 + (ticks / 15) % 2, Ui.FONT, Ui.RED);
+                if (boss) { // a red "!" drawn as pixels (text would show through menus)
+                    int ex = n.x * T - camX + 7;
+                    int ey = n.y * T - camY - 16 + (ticks / 15) % 2;
+                    g.setColor(Ui.RED);
+                    g.fillRect(ex, ey, 2, 6);
+                    g.fillRect(ex, ey + 8, 2, 2);
                 }
             }
         }

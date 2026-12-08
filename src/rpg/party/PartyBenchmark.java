@@ -117,7 +117,14 @@ public class PartyBenchmark {
                         + " -> " + after.hp[a.target] + " HP)";
             case SKILL:
                 if (r.cats[me].cls == CatClass.TANK) {
-                    return who + " taunts! Enemies must target " + who + ".";
+                    int total = 0;
+                    for (int i = 0; i < r.cats.length; i++) {
+                        if (r.side(i) != r.side(me)) {
+                            total += before.hp[i] - after.hp[i];
+                        }
+                    }
+                    return who + " taunts and bashes every enemy (" + total + " damage total)! They must target "
+                            + who + " now.";
                 }
                 if (r.cats[me].cls == CatClass.HEALER) {
                     return who + " heals " + r.cats[a.target].name + " (" + before.hp[a.target]

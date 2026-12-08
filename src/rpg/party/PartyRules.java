@@ -18,6 +18,12 @@ public final class PartyRules {
     public static final int ENEMY = 1;
     public static final int WIN_SCORE = 100_000;
 
+    /** Every hit is multiplied by this. Higher = shorter, less grindy battles. */
+    public static final double DAMAGE_SCALE = 1.5;
+
+    /** Tank's Taunt also bashes EVERY enemy for this much of its attack. */
+    public static final double TAUNT_BASH = 0.6;
+    
     /** Items heal this fraction of max HP. */
     public static final double ITEM_HEAL = 0.40;
 
@@ -207,8 +213,13 @@ public final class PartyRules {
                 } else if (c.cls == CatClass.SWORDSCAT) {  // Backstab: big vs. wounded
                     double mult = s.hp[a.target] * 2 < cats[a.target].maxHp ? 2.0 : 0.9;
                     hit(n, me, a.target, c.atk * mult * c.trait.skill, false, roll, dodged, expected);
-                } else if (c.cls == CatClass.TANK) {       // Taunt
+                } else if (c.cls == CatClass.TANK) {       // Taunt: bash everyone + draw fire
                     n.taunter[mySide] = me;
+                    for (int t = 0; t < cats.length; t++) {
+                        if (side(t) != mySide && n.alive(t)) {
+                            hit(n, me, t, c.atk * TAUNT_BASH * c.trait.skill, false, roll, false, expected);
+                        }
+                    }
                 } else {                                    // Heal
                     int amount = (int) Math.round(c.atk * 1.5 * c.trait.skill);
                     n.hp[a.target] = Math.min(cats[a.target].maxHp, n.hp[a.target] + amount);
@@ -252,13 +263,13 @@ public final class PartyRules {
         advanceTurn(n);
         return n;
     }
-    
+
     /** Damage from attacker `a` to target `t`. */
     public int damage(PartyState s, int a, int t, double power, boolean ignoreDef, double roll,
                       boolean dodged, boolean expected) {
         Cat atk = cats[a];
         Cat def = cats[t];
-        double dmg = power;
+        double dmg = power * DAMAGE_SCALE;
         if (!ignoreDef) {
             dmg *= 20.0 / (20.0 + def.def);
         }

@@ -78,7 +78,7 @@ public class ClassPickScene extends Scene {
         switch (c) {
             case CATALYST: return "CATALYST - magic damage. Spell ignores defense. Fragile, but crushes Tanks.";
             case SWORDSCAT: return "SWORDSCAT - fast blade. Backstab finishes wounded foes. Hunts Catalysts.";
-            case TANK: return "TANK - big HP and armor. Taunt pulls attacks onto you. Shrugs off Swordscats.";
+            case TANK: return "TANK - big HP and armor. Taunt bashes every enemy and pulls their attacks onto you.";
             default: return "HEALER - support. Heal keeps your team standing. Enemies will hunt you first!";
         }
     }

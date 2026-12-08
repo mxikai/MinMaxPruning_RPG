@@ -405,7 +405,7 @@ public class PartyBattleScene extends Scene {
     private void strike(boolean pressed) {
         double center = BAR_W / 2.0;
         double accuracy = pressed ? 1.0 - Math.abs(barPos - center) / center : 0;
-        double roll = accuracy < 0.08 ? 0.05 : 0.4 + 0.8 * accuracy;
+        double roll = accuracy < 0.08 ? 0.05 : 0.7 + 0.9 * accuracy; // perfect hit = 1.6x
         Action a = new Action(Action.Type.ATTACK, targets.get(targetSel));
         play(a, roll, rollDodge(a));
     }

@@ -165,7 +165,7 @@ public class PartyMenuScene extends Scene {
         switch (m.cls) {
             case CATALYST: return "Spell: a strong hit that ignores defense.";
             case SWORDSCAT: return "Backstab: huge damage to a target below half HP.";
-            case TANK: return "Taunt: enemies must attack this cat next turn.";
+            case TANK: return "Taunt: bashes EVERY enemy, and they must attack this cat next turn.";
             default: return "Heal: restores HP to one ally.";
         }
     }
