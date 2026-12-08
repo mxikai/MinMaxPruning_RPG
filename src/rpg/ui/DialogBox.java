@@ -43,8 +43,12 @@ public final class DialogBox {
     }
 
     public DialogBox ask(IntConsumer choose, String... opts) {
+        return ask(0, choose, opts);
+    }
+
+    public DialogBox ask(int defaultChoice, IntConsumer choose, String... opts) {
         options = opts;
-        selected = 0;
+        selected = defaultChoice;
         onChoose = choose;
         return this;
     }

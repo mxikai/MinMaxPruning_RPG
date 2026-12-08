@@ -273,8 +273,15 @@ public class MapScene extends Scene {
     private void talkTo(GameMap.Npc n) {
         if (n.kind.equals("boss")) {
             World.Boss boss = World.BOSSES.get(n.name);
-            dialog.say(n.name + ": " + boss.before)
-                    .ask(c -> {
+            String warning = "* " + boss.name + " (Lv. " + boss.level + ")";
+            if (!boss.guardLevels.isEmpty()) {
+                int low = java.util.Collections.min(boss.guardLevels);
+                int high = java.util.Collections.max(boss.guardLevels);
+                String levels = low == high ? "" + low : low + "-" + high;
+                warning += " | Guards: " + boss.guardLevels.size() + " (Lv. " + levels + ")";
+            }
+            dialog.say(n.name + ": " + boss.before, warning)
+                    .ask(1, c -> {
                         if (c == 0) {
                             bossBattle(boss);
                         }
@@ -726,11 +733,10 @@ public class MapScene extends Scene {
         String right = save.dabloons + " Dabloons   Bread x" + save.bread;
         Ui.text(g, right, 316 - Ui.width(g, right, Ui.SMALL), 2, Ui.SMALL, Ui.YELLOW);
         if (!dialog.isOpen()) {
-            g.setColor(new Color(0, 0, 0, 170));
-            g.fillRect(0, 228, Game.WIDTH, 12);
             GameMap.Building entrance = entranceAt(tx + faceX, ty + faceY);
             String action = entrance == null ? "Z talk" : "Z enter " + entrance.label();
-            Ui.text(g, action + "   X party   M map   P title", 4, 230, Ui.SMALL, Color.WHITE);
+            Ui.text(g, action + "   X party   M map   P title", 4, 230, Ui.SMALL,
+                    new Color(255, 255, 255, 150));
             if (save.expBoostWins > 0) {
                 String boost = "EXP +50% (" + save.expBoostWins + ")";
                 Ui.text(g, boost, 316 - Ui.width(g, boost, Ui.SMALL), 230, Ui.SMALL, Ui.YELLOW);
