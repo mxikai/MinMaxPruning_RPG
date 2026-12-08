@@ -25,7 +25,7 @@ public class NameScene extends Scene {
         if (k == KeyEvent.VK_ENTER) {
             if (name.length() > 0) {
                 data.name = name.toString();
-                game.setScene(new MorningScene(game));
+                game.setScene(new ClassPickScene(game, name.toString()));
             }
         } else if (k == KeyEvent.VK_BACK_SPACE) {
             if (name.length() > 0) {
@@ -41,7 +41,6 @@ public class NameScene extends Scene {
         if (!rpg.ui.Sprites.draw(g, "Player", 160, 84, 2, false)) {
             Art.cat(g, "Player", rpg.party.CatClass.CATALYST, 160, 84, 3);
         }
-        
         Ui.centered(g, "Hello traveler! What is your name?", 160, 100, Ui.FONT, Color.WHITE);
 
         String shown = name.toString() + ((ticks / 20) % 2 == 0 ? "_" : " ");

@@ -33,6 +33,8 @@ public class Game extends JPanel {
     public static final int SCALE = 3;
 
     public final GameData data = new GameData();
+    /** Your run in the new game (party, Dabloons, flags). Made by ClassPickScene. */
+    public rpg.world.PartyData save;
 
     private final BufferedImage screen = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
     private final boolean[] held = new boolean[512];

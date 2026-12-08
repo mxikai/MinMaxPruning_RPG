@@ -1,0 +1,42 @@
+# Every cat in the game.  name ; class ; trait ; home city (1-7, 0 = enemy only)
+# Recruits join at their city's level with that city's weapon (see World.java).
+# --- Port of Purr (1)
+Jeff ; Catalyst ; Fierce ; 1
+Banana Cat ; Swordscat ; Sturdy ; 1
+Apple Cat ; Tank ; Scrappy ; 1
+Pop Cat ; Healer ; Guarded ; 1
+# --- BatCat Cave (2)
+Bingus ; Catalyst ; Lucky ; 2
+Beluga ; Swordscat ; Swift ; 2
+Hecker ; Tank ; Focused ; 2
+Skittle ; Healer ; Scrappy ; 2
+# --- South Trondia (3)
+Peanut ; Catalyst ; Swift ; 3
+Citron ; Swordscat ; Focused ; 3
+Mochi ; Tank ; Lucky ; 3
+Clementine ; Healer ; Fierce ; 3
+# --- Republic of Choco (4)
+Bean ; Catalyst ; Sturdy ; 4
+Breadstick ; Swordscat ; Fierce ; 4
+Choco ; Tank ; Guarded ; 4
+Smokey ; Healer ; Swift ; 4
+# --- North Trondia (5)
+Microwave ; Catalyst ; Guarded ; 5
+Greg ; Swordscat ; Scrappy ; 5
+Bombocat ; Tank ; Sturdy ; 5
+Kevin ; Healer ; Focused ; 5
+# --- Toastland (6)
+Tofu ; Catalyst ; Scrappy ; 6
+Truffles ; Swordscat ; Lucky ; 6
+Toast ; Tank ; Swift ; 6
+Creamy ; Healer ; Sturdy ; 6
+# --- CatPital (7)
+Bob ; Catalyst ; Focused ; 7
+Meowsalot ; Swordscat ; Guarded ; 7
+Chicken Nugget ; Tank ; Fierce ; 7
+Orlando ; Healer ; Lucky ; 7
+# --- Larry's patrol guards (enemies only)
+Royal Mage ; Catalyst ; - ; 0
+Royal Blade ; Swordscat ; - ; 0
+Royal Shieldguard ; Tank ; - ; 0
+Royal Medic ; Healer ; - ; 0

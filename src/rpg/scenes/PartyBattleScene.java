@@ -86,7 +86,16 @@ public class PartyBattleScene extends Scene {
     private volatile PartyResult lastMinimax;
     private volatile int aiTurnId;
 
+    /** Enemies you spared with MERCY (indices into rules.cats). */
+    public final List<Integer> spared = new ArrayList<>();
+
     public PartyBattleScene(Game game, PartyRules rules, int items, int enemyDepth,
+                            boolean canFlee, String intro) {
+        this(game, rules, rules.start(items), enemyDepth, canFlee, intro);
+    }
+
+    /** Start from a given state (e.g. your party's current HP). */
+    public PartyBattleScene(Game game, PartyRules rules, PartyState start, int enemyDepth,
                             boolean canFlee, String intro) {
         super(game);
         this.rules = rules;
@@ -94,7 +103,7 @@ public class PartyBattleScene extends Scene {
         this.canFlee = canFlee;
         this.intro = intro;
         this.alphaBeta = new PartyAlphaBeta(rules);
-        this.state = rules.start(items);
+        this.state = start;
         int n = rules.cats.length;
         hitTimer = new int[n];
         popup = new String[n];
@@ -213,6 +222,11 @@ public class PartyBattleScene extends Scene {
             pop(a.target, "MISS", Ui.GREY);
         }
         show(msg, this::nextTurn);
+    }
+
+    /** The battle's current state (HP left, items left) for after the fight. */
+    public PartyState state() {
+        return state;
     }
 
     /** Short name of a move for the top banner. */
@@ -370,6 +384,7 @@ public class PartyBattleScene extends Scene {
             default: { // SPARE
                 Cat e = rules.cats[t];
                 state = rules.spare(state, t);
+                spared.add(t);
                 show("* You spared " + e.name + ". It looks at you differently now...", this::nextTurn);
             }
         }
@@ -572,7 +587,7 @@ public class PartyBattleScene extends Scene {
 
     /** Draw a cat with your sprite, or a placeholder if there isn't one yet. */
     private void drawCat(Graphics2D g, Cat c, int cx, int bottom, int size, boolean faceLeft) {
-        if (!Sprites.draw(g, c.name, cx, bottom, size, faceLeft)) {
+        if (!Sprites.draw(g, c.sprite, cx, bottom, size, faceLeft)) {
             Art.cat(g, c.name, c.cls, cx, bottom, size * 2);
         }
     }

@@ -51,6 +51,19 @@ public final class PartyRules {
         return new PartyState(hp, items);
     }
 
+    /**
+     * Start with the HP each cat has right now (from the map), not full HP.
+     * Knocked-out cats (0 HP) stay out; the fastest LIVING cat goes first.
+     */
+    public PartyState start(int[] hp, int items) {
+        PartyState s = new PartyState(hp, items);
+        s.turnPos = 0;
+        while (!s.alive(order[s.turnPos])) {
+            s.turnPos++;
+        }
+        return s;
+    }
+
     public int side(int i) {
         return i < numPlayers ? PLAYER : ENEMY;
     }
@@ -110,7 +123,9 @@ public final class PartyRules {
                 break;
             case HEALER:
                 for (int t : hurtAllies) {
-                    out.add(new Action(Action.Type.SKILL, t));
+                    if (t != me) { // healers can't heal themselves (no endless self-healing)
+                        out.add(new Action(Action.Type.SKILL, t));
+                    }
                 }
                 break;
             default:
@@ -195,7 +210,7 @@ public final class PartyRules {
                 } else if (c.cls == CatClass.TANK) {       // Taunt
                     n.taunter[mySide] = me;
                 } else {                                    // Heal
-                    int amount = (int) Math.round(c.atk * 2.0 * c.trait.skill);
+                    int amount = (int) Math.round(c.atk * 1.5 * c.trait.skill);
                     n.hp[a.target] = Math.min(cats[a.target].maxHp, n.hp[a.target] + amount);
                 }
                 break;

@@ -64,14 +64,28 @@ public final class Ui {
 
     private static final List<TextCmd> QUEUE = new ArrayList<>();
 
+    /** Big pictures (like the world map) drawn at full resolution too. */
+    private static final List<Object[]> IMAGES = new ArrayList<>();
+
     /** Called by Game at the start of every frame. */
     public static void beginFrame() {
         QUEUE.clear();
+        IMAGES.clear();
+    }
+
+    /** Draw an image sharply at full screen resolution (x, y, w, h in game units). */
+    public static void hiResImage(java.awt.image.BufferedImage img, int x, int y, int w, int h) {
+        IMAGES.add(new Object[] {img, x, y, w, h});
     }
 
     /** Called by Game after the pixel art is scaled up: draws all queued text crisply. */
     public static void flushText(Graphics2D g, double scale) {
         AffineTransform old = g.getTransform();
+        for (Object[] im : IMAGES) {
+            g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+            g.drawImage((java.awt.image.BufferedImage) im[0], (int) ((int) im[1] * scale), (int) ((int) im[2] * scale),
+                    (int) ((int) im[3] * scale), (int) ((int) im[4] * scale), null);
+        }
         g.scale(scale, scale);
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_OFF);
         for (TextCmd t : QUEUE) {

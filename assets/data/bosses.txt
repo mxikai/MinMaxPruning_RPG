@@ -1,0 +1,8 @@
+# name ; class ; level ; hunts (+ separated) ; size ; AI depth ; guards (name level, ...) ; before the fight ; after you win
+Warden Barnacle ; Swordscat ; 6 ; Tank ; 2.0 ; 6 ; Royal Blade 4, Royal Mage 4, Royal Medic 4 ; Taxes are due, little fish. Everyone pays at the docks. ; Fine! FINE! The docks are yours... for now. Larry will hear of this!
+Foreman Fang ; Tank ; 10 ; Healer ; 2.0 ; 6 ; Royal Blade 8, Royal Shieldguard 8, Royal Mage 8 ; These tunnels belong to the Crown. So does everything you dig. ; The miners are free... Ugh. Take the tunnel, see if I care.
+Sheriff Scowl ; Swordscat ; 15 ; Swordscat ; 2.0 ; 6 ; Royal Blade 13, Royal Mage 13, Royal Medic 13 ; Curfew's at noon in South Trondia. It's 12:01. ; The bridge north... is open. Don't tell the Mayor it was me.
+Commander Ironclaw ; Tank ; 20 ; Catalyst ; 2.0 ; 6 ; Royal Shieldguard 18, Royal Mage 18, Royal Medic 18 ; This rebellion ends at my checkpoint. ; The checkpoint... falls. Go, then. Larry is waiting.
+Mayor Goldwhisker ; Catalyst ; 25 ; Healer+Tank ; 2.0 ; 6 ; Royal Blade 23, Royal Shieldguard 23, Royal Medic 23 ; Poor cats belong on the poor side of the river. ; My gold... my lovely gold... Take the road to the palace, then.
+Duchess Brioche ; Healer ; 30 ; Catalyst+Swordscat ; 2.0 ; 6 ; Royal Mage 28, Royal Blade 28, Royal Shieldguard 28 ; Let them eat... nothing. The bread is MINE. ; Crumbs... nothing but crumbs left. The wheat road is yours.
+Larry ; Catalyst ; 35 ; Catalyst+Swordscat+Tank+Healer ; 2.5 ; 7 ; Royal Shieldguard 33, Royal Medic 33, Royal Blade 33 ; ... ; ...

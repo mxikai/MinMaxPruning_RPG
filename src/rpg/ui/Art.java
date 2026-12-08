@@ -270,7 +270,7 @@ public final class Art {
         int h = CAT.length * scale;
         sprite(g, CAT, colors, cx - w / 2, bottom - h, scale);
     }
-
+    
         // ------------------------------------------------------------------
     // Larry, the final boss
     // ------------------------------------------------------------------

@@ -1,0 +1,40 @@
+name = Port of Purr
+ground = sand
+city = 1
+level = 1-5
+start = 11 6
+exit 1 = route1 1
+exit 2 = route2 1
+sign 2 6 = WEST: Route 1, to BatCat Cave.
+sign 27 15 = EAST: Route 2, to South Trondia. (The docks are closed by order of Warden Barnacle.)
+sign 14 6 = Port of Purr. Where the fish are free. (They are not free. Please pay at the docks.)
+chest 27 2 = dabloons 50
+chest 2 12 = bread 1
+npc 13 10 = Jeff ; recruit ; wins 2 ; I'm Jeff. I study spells, but nobody here believes in rebels. | Win 2 battles out on Route 1 and I'll believe in you. ; Two wins! You're the real deal. Count me in!
+npc 9 15 = Apple Cat ; recruit ; bread 1 ; The Warden took all our bread for taxes... | Could you spare 1 Bread? I'll guard you with my life! ; Bread! Real bread! I'm with you, friend. I'll take the hits!
+npc 18 13 = Shopkeeper ; talk ; - ; The Warden blocks the east beach. Nobody leaves without paying. | Head WEST to Route 1. The tall grass is full of strays - spare the weak ones with MERCY and some may join you!
+npc 7 8 = Blacksmith ; talk ; - ; My forge can make any weapon sharper. | Come inside the grey building with the anvil sign when you have Dabloons.
+boss 27 16 = Warden Barnacle
+---
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TT..HHHH.IIIII.......HHHH...TT
+TT..HHHH.IIIII.SSSSS.HHHH...TT
+TT..HHHH.IIIII.SSSSS.HHHH...TT
+TT....=..IIIII.SSSSS...=....TT
+TT....=....=.....=.....=....TT
+1============================T
+TT.=...........=..........=.TT
+TT.=BBBBB,.....=.,..GGGGGG=.TT
+TT.=BBBBB.,....=....GGGGGG=.TT
+TT.=BBBBB...,..=..,.GGGGGG=.TT
+TT.=BBBBB.,..,.=....GGGGGG=.TT
+TT.=..=........=.......=..=.TT
+TT==========================TT
+T.P....P....P..=...P....P....T
+r::::::::::::::::::::::::::::2
+r:::::::::::::::::::::::::rrrr
+~~~~~~~~~~~~~~bb~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~bb~~~~~~~~~~~~~~
+~~~~~~~~~~bbbbbbbbbb~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

@@ -1,0 +1,79 @@
+package rpg.world;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+/** Everything about your run: your cats, Dabloons, items, and story flags. */
+public final class PartyData {
+
+    public static final int PARTY_SIZE = 4;
+
+    /** Up to 4 cats who fight. Index 0 is always you. */
+    public final List<Member> party = new ArrayList<>();
+    /** Everyone else you've recruited. */
+    public final List<Member> bench = new ArrayList<>();
+
+    public int dabloons = 100;
+    public int bread = 2;
+
+    /** One-time things that happened: "chest:route1:5:7", "boss:Warden Barnacle", ... */
+    public final Set<String> flags = new HashSet<>();
+    /** Sidequest progress, e.g. "wins:Jeff" -> battles won since accepting. */
+    public final Map<String, Integer> counters = new HashMap<>();
+
+    /** Where you wake up after losing (the last inn you used). */
+    public String respawnMap = "port_of_purr";
+    public int respawnX = -1;
+    public int respawnY = -1;
+
+    public Member player() {
+        return party.get(0);
+    }
+
+    public boolean owns(String name) {
+        for (Member m : all()) {
+            if (m.name.equals(name)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public List<Member> all() {
+        List<Member> list = new ArrayList<>(party);
+        list.addAll(bench);
+        return list;
+    }
+
+    /** A new recruit joins the party if there's room, otherwise the bench. */
+    public String recruit(String name) {
+        World.Entry e = World.CATS.get(name);
+        int city = Math.max(1, e.city);
+        Member m = new Member(name, e.cls, e.trait, World.CITY_MIN_LEVEL[city], World.CITY_WEAPON[city], false);
+        if (party.size() < PARTY_SIZE) {
+            party.add(m);
+            return name + " joined your party!";
+        }
+        bench.add(m);
+        return name + " joined you! (Your party is full, so " + name + " waits on the bench.)";
+    }
+
+    public boolean anyoneStanding() {
+        for (Member m : party) {
+            if (m.hp > 0) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public void healAll() {
+        for (Member m : all()) {
+            m.fullHeal();
+        }
+    }
+}

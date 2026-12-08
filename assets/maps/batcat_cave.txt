@@ -1,0 +1,40 @@
+name = BatCat Cave
+ground = cave
+city = 2
+level = 5-10
+exit 1 = route1 2
+exit 2 = route3 1
+exit 3 = route10 1
+sign 28 21 = BatCat Cave. Rebels welcome. Royal guards... also welcome, technically. Please don't tell them.
+sign 28 10 = EAST: Route 3, to South Trondia.
+sign 14 4 = The Old Tunnel. Leads under the mountains to Toastland. (Blocked by Foreman Fang.)
+npc 24 17 = Beluga ; recruit ; wins 3 ; I'm Beluga. Fastest blade in the caves. | Prove you're fast too: win 3 more battles and I'm yours. ; Three wins! Fine, fine. Let's go fast together.
+npc 4 15 = Skittle ; recruit ; dabloons 80 ; The rebels can't afford bandages. | Donate 80 Dabloons to the camp and I'll heal your team for free, forever! ; You're a saint. Let's patch up the whole kingdom!
+npc 17 4 = Hecker ; recruit ; boss Foreman Fang ; Foreman Fang works us to the bone in those tunnels. | Beat him, and I'll follow you anywhere. ; Fang is beaten! I'm Hecker. My shield is yours.
+npc 22 17 = Innkeeper ; talk ; - ; The miners call this place BatCat Cave because of the bat-winged cats who guard it. | Rest at the inn before you face the Foreman. He hates healers!
+boss 15 3 = Foreman Fang
+---
+^^^^^^^^^^^^######^^^^^^^^^^^^
+^^^^^^^^^^^^######^^^^^^^^^^^^
+^^^^^^^^^^^^#oo3oo^^^^^^^^^^^^
+^.............r_r.BBBBBBB....^
+^..IIIII.SSSS.._..BBBBBBBDD..^
+^..IIIII.SSSS.._..BBBBBBB...r^
+^..IIIII.SSSS.._..BBBBBBB....^
+^..IIIII..._..._..BBBBBBB....^
+^...._....._..._....._.......^
+^r...________________________2
+^....._........_.............^
+^....._..GGGGGG_...HHH.......^
+^.r..._..GGGGGG_D..HHH.r.....^
+^....._..GGGGGG_...HHH..r..r.^
+^....._..GGGGGG_...._........^
+^....._....._.._...._........^
+^..._______________________..^
+^........................._..^
+^####....................._..^
+^####.......#####r........_..^
+^####...r...#####.........___1
+^####.......#####........._..^
+^........................._..^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

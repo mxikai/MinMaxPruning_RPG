@@ -16,6 +16,9 @@ public final class Cat {
     /** Classes this cat deals double damage to (city bosses, Larry). Usually empty. */
     public final EnumSet<CatClass> hunts;
 
+    /** Which sprite to draw (usually the name; the player's cat uses Player_<Class>). */
+    public String sprite;
+
     public final int maxHp;
     public final int atk;
     public final int def;
@@ -38,6 +41,7 @@ public final class Cat {
         this.level = level;
         this.weaponTier = weaponTier;
         this.hunts = hunts;
+        this.sprite = name;
         double grow = 1 + 0.08 * (level - 1);     // +8% per level
         double weapon = 1 + 0.10 * weaponTier;    // +10% attack per upgrade
         this.maxHp = (int) Math.round(cls.baseHp * grow * trait.hp * bossSize);
