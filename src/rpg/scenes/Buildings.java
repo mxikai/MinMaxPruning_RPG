@@ -100,7 +100,7 @@ final class Buildings {
 
     private static void blacksmith(MapScene s) {
         PartyData save = s.save();
-        List<Member> cats = save.all();
+        List<Member> cats = save.party;
         String[] opts = new String[cats.size() + 1];
         for (int i = 0; i < cats.size(); i++) {
             Member m = cats.get(i);

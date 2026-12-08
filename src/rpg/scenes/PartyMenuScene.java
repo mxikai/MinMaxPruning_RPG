@@ -7,6 +7,7 @@ import java.util.List;
 
 import rpg.Game;
 import rpg.party.Cat;
+import rpg.party.PartyRules;
 import rpg.party.Trait;
 import rpg.ui.Art;
 import rpg.ui.Sprites;
@@ -54,6 +55,8 @@ public class PartyMenuScene extends Scene {
             } else {
                 game.setScene(back);
             }
+        } else if (e.getKeyCode() == KeyEvent.VK_B && swapFrom < 0) {
+            giveBread(all().get(sel));
         } else if (isConfirm(e)) {
             if (swapFrom < 0) {
                 swapFrom = sel;
@@ -67,6 +70,23 @@ public class PartyMenuScene extends Scene {
             scroll = sel;
         } else if (sel >= scroll + ROWS) {
             scroll = sel - ROWS + 1;
+        }
+    }
+
+    private void giveBread(Member cat) {
+        int maxHp = cat.maxHp();
+        if (cat.hp <= 0) {
+            note = cat.name + " is knocked out. Rest at an inn to revive them.";
+        } else if (cat.hp >= maxHp) {
+            note = cat.name + " is already at full HP.";
+        } else if (save.bread <= 0) {
+            note = "You're out of Bread.";
+        } else {
+            int healing = (int) Math.round(maxHp * PartyRules.ITEM_HEAL);
+            int restored = Math.min(healing, maxHp - cat.hp);
+            cat.hp += restored;
+            save.bread--;
+            note = cat.name + " ate Bread and recovered " + restored + " HP.";
         }
     }
 
@@ -155,8 +175,10 @@ public class PartyMenuScene extends Scene {
         Ui.text(g, (m.isPlayer ? "Your cat - " : "") + location, 148, 198, Ui.SMALL,
                 active ? Ui.GREEN : Ui.GREY);
 
-        Ui.text(g, note.isEmpty() ? "Up/Down choose    Z swap    X back" : note, 8, 224, Ui.SMALL,
-                note.isEmpty() ? Ui.GREY : Ui.ORANGE);
+        Ui.text(g, note, 8, 217, Ui.SMALL, Ui.ORANGE);
+        String controls = swapFrom < 0 ? "Up/Down choose   Z swap   B Give Bread   X back"
+                : "Up/Down choose   Z confirm swap   X cancel";
+        Ui.text(g, controls, 8, 230, Ui.SMALL, Ui.GREY);
     }
 
     static String traitText(Trait t) {

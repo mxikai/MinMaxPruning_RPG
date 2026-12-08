@@ -523,6 +523,9 @@ public class MapScene extends Scene {
         lines.add(0, "* Your party earned " + exp + " EXP each." + (save.bench.isEmpty() ? "" : " (Bench: half.)"));
         if (!sparring) {
             int coins = (boss ? 50 : 7) * totalLevel;
+            if (boss && "Foreman Fang".equals(rules.cats[rules.numPlayers].name)) {
+                coins = 1500;
+            }
             save.dabloons += coins;
             lines.add(1, "* You found " + coins + " Dabloons!");
             for (String key : new ArrayList<>(save.counters.keySet())) {
@@ -550,7 +553,7 @@ public class MapScene extends Scene {
             dialog.then(this::finale);
         }
     }
-    
+
     private static int sparringExp(int avgLevel) {
         return 25 * avgLevel;
     }
