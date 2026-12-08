@@ -1,0 +1,53 @@
+name = CatPital
+ground = meadow
+city = 7
+level = 30-35
+exit 1 = route8 2
+exit 2 = route7 2
+exit 3 = route9 2
+exit 4 = palace 1
+lock 3 = boss:Larry ; The drawbridge is chained shut. Only the King can lower it.
+lock 4 = boss:Warden Barnacle + boss:Foreman Fang + boss:Sheriff Scowl + boss:Commander Ironclaw + boss:Mayor Goldwhisker + boss:Duchess Brioche ; The palace doors are sealed with six royal seals: one for each of Larry's bosses. Beat all six to break them.
+intro = * CatPital. Gold walls, gold roofs, gold everything. | * In the middle of the plaza stands a giant black cat statue. | * It's Larry. Of course it's Larry.
+sign 7 3 = NORTH-WEST GATE: the Wheat Road (Route 8) to Toastland.
+sign 34 3 = NORTH-EAST GATE: the Royal Avenue (Route 7) to North Trondia.
+sign 36 13 = EAST GATE: the drawbridge to the Republic of Choco (Route 9). Sealed.
+sign 21 9 = The Palace of His Majesty King Larry. Six seals hold the doors shut.
+chest 36 24 = dabloons 1500
+chest 3 24 = bread 5
+npc 10 14 = Meowsalot ; recruit ; wins 5 ; Meowsalot, knight of the royal guard. Former knight. I quit this morning. | Win 5 battles. I only follow winners. ; Five! A true knight. My blade is yours, Your Future Majesty.
+npc 30 16 = Chicken Nugget ; recruit ; bread 5 ; I'm Chicken Nugget. Yes, that's my real name. I guard the royal bakery. | The guards get no bread at all. Bring me 5 and I'll switch sides. ; Mmm. Crunchy. Okay! I'm a rebel now.
+npc 17 22 = Orlando ; recruit ; dabloons 2000 ; Orlando, the King's own doctor. I heal Larry when he stubs his toe. | 2000 Dabloons and I'll defect. A doctor's got to eat. ; A fair price for freedom. Let's go break those seals.
+npc 19 10 = Royal Shieldguard ; talk ; - ; Six seals. One for each of the King's bosses. | Even if you break them... the King has a move for every kind of cat.
+npc 14 13 = Shopkeeper ; talk ; - ; Larry hunts EVERY class. Double damage to all of them. | Bring your strongest four, a stack of Bread, and level up at the training ground first.
+---
+~~~~~~~~1~~~~~~~~~~~~~~~~~~~~~~~~2~~~~~~
+~~~~~~~~b~~~~~~~~~~~~~~~~~~~~~~~~b~~~~~~
+~~wwwwww-wwwwwwwwwwwwwwwwwwwwwwww-wwww~~
+~~w.....-.....KKKKKKKKKKKK.......-...w~~
+~~w.,,..-..,,.KKKKKKKKKKKK..,,...-.,,w~~
+~~w.....-.....KKKKKKKKKKKK.......-...w~~
+~~w.....-.....KKKKKKKKKKKK.......-...w~~
+~~w.....-.....KKKKKKKKKKKK.......-...w~~
+~~wIIIII-.SSSSKKKKKKKKKKKBBBBBB..-...w~~
+~~wIIIII-.SSSS......4....BBBBBB..-...w~~
+~~wIIIII-.SSSS......c....BBBBBB..-...w~~
+~~wIIIII-.SSSS......c....BBBBBB..-...w~~
+~~w-----------------c----------------w~~
+~~w.,...........---------............w~~
+~~w.............----------------------b3
+~~wHHHHH......,.---------.,....HHHHH.w~~
+~~wHHHHH........-F--Y--F-......HHHHH.w~~
+~~wHHHHH........---------......HHHHH.w~~
+~~wHHHHH........---------......HHHHH.w~~
+~~w......GGGGGG.---------.HHHHH......w~~
+~~w......GGGGGG.....-.....HHHHH.....,w~~
+~~w......GGGGGG.....-.....HHHHH......w~~
+~~w......GGGGGG.....-.....HHHHH......w~~
+~~w----------------------------------w~~
+~~w..................................w~~
+~~wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww~~
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

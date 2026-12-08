@@ -134,9 +134,25 @@ public class PartyBenchmark {
                         + " for " + (before.hp[a.target] - after.hp[a.target])
                         + (after.alive(a.target) ? "" : "  KO!");
             default:
+                if (r.cats[me].hunts.size() == CatClass.values().length) {
+                    // Larry has a move for every class (and hits all of them twice as hard)
+                    return who + " uses " + larryMove(r.cats[a.target].cls) + " on " + r.cats[a.target].name
+                            + " for " + (before.hp[a.target] - after.hp[a.target])
+                            + (after.alive(a.target) ? "" : "  KO!");
+                }
                 return who + " attacks " + r.cats[a.target].name + " for "
                         + (before.hp[a.target] - after.hp[a.target])
                         + (after.alive(a.target) ? "" : "  KO!");
+        }
+    }
+
+    /** Larry's four signature moves, one for each class. */
+    public static String larryMove(CatClass target) {
+        switch (target) {
+            case CATALYST: return "Mana Tax";       // drains a spellcaster
+            case SWORDSCAT: return "Royal Parry";   // turns a blade around
+            case TANK: return "Crown Crusher";      // cracks any armor
+            default: return "Curfew Curse";         // shuts down healing
         }
     }
 }

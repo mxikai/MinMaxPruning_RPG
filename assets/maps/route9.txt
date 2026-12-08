@@ -1,0 +1,26 @@
+name = Route 9
+ground = meadow
+city = 0
+level = 31-34
+encounters = 12 : Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
+exit 1 = republic_of_choco 3
+exit 2 = catpital 3
+sign 27 6 = Route 9. The King's drawbridge is finally down! EAST: the Republic of Choco.
+sign 2 6 = Route 9. WEST: CatPital's east gate.
+chest 27 13 = dabloons 1000
+---
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T.........~~~~~~~~...........T
+T."""""...~~~~~~~~.."""""""..T
+T.""""".w.~~~~~~~~.."""""""..T
+T."""""...~~~~~~~~.."""""""..T
+T.......w.~~~~~~~~.........r.T
+T.........~~~~~~~~....r......T
+2---------bbbbbbbb===========1
+T.........~~~~~~~~.......r...T
+T.......w.~~~~~~~~.fffffffff.T
+T."""""...~~~~~~~~.."""""""..T
+T.""""".w.~~~~~~~~.."""""""..T
+T."""""...~~~~~~~~.."""""""..T
+T.........~~~~~~~~...........T
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

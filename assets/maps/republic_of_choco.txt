@@ -1,0 +1,45 @@
+name = Republic of Choco
+ground = meadow
+city = 4
+level = 15-20
+exit 1 = route4 2
+exit 2 = route5 1
+exit 3 = route9 1
+lock 3 = boss:Larry ; The drawbridge to CatPital is raised and chained shut from the other side.
+intro = * The Republic of Choco: a rebel town on an island in the river. | * Red raised-paw banners hang from every wooden wall. | * For the first time in a long time, the cats here look... hopeful.
+sign 14 3 = NORTH: the stone bridge and the checkpoint (Route 5) to North Trondia.
+sign 3 12 = WEST: the old drawbridge to CatPital (Route 9). Chained shut by the King.
+sign 16 20 = SOUTH: Route 4, the river bridge to South Trondia.
+chest 26 4 = dabloons 300
+chest 26 20 = bread 3
+npc 12 12 = Bean ; recruit ; wins 4 ; I'm Bean! I'm the rebellion's spell teacher. Well, student. Well... I read a book. | Win 4 battles and I'll know you're the real hero from the stories. ; FOUR! You're literally a legend. I'm in!
+npc 24 13 = Smokey ; recruit ; bread 3 ; The rebels fight on empty stomachs. A healer can't heal hunger. | Bring 3 Bread for the camp and I'll travel with you. ; The whole camp is eating tonight! Okay, okay, I'll come. I'm fast, I promise.
+npc 13 4 = Choco ; recruit ; boss Commander Ironclaw ; I'm Choco, leader of this little Republic. | Commander Ironclaw's checkpoint traps us on this island. Break it and the Republic marches with you. ; The checkpoint is gone! Choco and the Republic are with you. To the palace!
+npc 9 12 = Innkeeper ; talk ; - ; Commander Ironclaw hunts spellcasters. Your Catalysts will take double damage! | Bring a Tank and a Healer. And don't let him get a free hit on your mages.
+npc 21 18 = Shopkeeper ; talk ; - ; Psst. Larry sealed the west drawbridge so the Republic can't reach the capital. | Go north through the checkpoint. The rebels will cheer for you.
+boss 15 2 = Commander Ironclaw
+---
+~~~~~~~~~~~~~~~2~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~
+~~fffffffffffff=ffffffffffff~~
+~~fr......T....=.........T.f~~
+~~f.T.T......,.=...,..T....f~~
+~~f.........,..=....,.....rf~~
+~~f............=...........f~~
+~~fIIIII.......=..BBBBBBHHHf~~
+~~fIIIII.SSSS..=..BBBBBBHHHf~~
+~~fIIIII.SSSS..=..BBBBBBHHHf~~
+~~fIIIII.SSSS..=..BBBBBBHHHf~~
+3b=========================f~~
+~~f............=.........,.f~~
+~~f.GGGGGG.....=..HHHH.....f~~
+~~f.GGGGGG..,..=..HHHH.HHH.f~~
+~~f.GGGG,G.....=..HHHH.HHH.f~~
+~~f.GGGGGG.....=..HHHH.HHH.f~~
+~~f========================f~~
+~~fT.T.T.T.T.T.=...........f~~
+~~f............=.T.T.T.T.T.f~~
+~~fT.T.T.T.T.T.=...........f~~
+~~fffffffffffff=ffffffffffff~~
+~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~1~~~~~~~~~~~~~~

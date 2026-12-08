@@ -1,0 +1,53 @@
+name = Route 7
+ground = meadow
+city = 0
+level = 28-32
+encounters = 12 : Bob, Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
+exit 1 = north_trondia 3
+exit 2 = catpital 2
+sign 9 38 = Route 7, the Royal Avenue. NORTH: North Trondia.
+sign 9 1 = Route 7. SOUTH: CatPital, the capital.
+chest 2 2 = dabloons 800
+chest 17 37 = bread 4
+npc 11 18 = Royal Blade ; talk ; - ; Every statue on this road is King Larry. | He had them made in his good side. He says he only has good sides.
+---
+TTTTTTTTTT1TTTTTTTTT
+T.......----.......T
+T.......----.......T
+T.......----.......T
+T."""".Y----Y......T
+T.""""..----...,...T
+T.""""..----....,..T
+T.""""..----.......T
+T.""""..----.......T
+T.""""..----.......T
+T."""".Y----Y."""".T
+T.""""..----.."""".T
+T.......----.."""".T
+T.......----.."""".T
+T..,....----.."""".T
+T...,...----.."""".T
+T......Y----Y."""".T
+T.......----.."""".T
+T.......----.......T
+T.......----.......T
+T.""""..----.......T
+T.""""..----....,..T
+T."""".Y----Y......T
+T.""""..----.......T
+T.""""..----.......T
+T.""""..----.......T
+T.""""..----.."""".T
+T.""""..----.."""".T
+T......Y----Y."""".T
+T.......----.."""".T
+T.......----.."""".T
+T..,....----.."""".T
+T.......----.."""".T
+T.......----.."""".T
+T......Y----Y......T
+Tffffff.----.ffffffT
+T.......----.......T
+T.......----.......T
+T.......----.......T
+TTTTTTTTTT2TTTTTTTTT

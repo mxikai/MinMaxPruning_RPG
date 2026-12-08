@@ -1,0 +1,53 @@
+name = Route 8
+ground = meadow
+city = 0
+level = 28-32
+encounters = 10 : Bob, Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
+exit 1 = toastland 2
+exit 2 = catpital 1
+sign 11 1 = Route 8, the Wheat Road. SOUTH: CatPital. Wild cats hide in the wheat!
+sign 8 38 = Route 8. NORTH: Toastland.
+chest 17 9 = dabloons 800
+chest 2 2 = bread 4
+npc 13 10 = Shopkeeper ; talk ; - ; This wheat feeds the whole capital. None of it goes south. | Watch your step in the fields. Something keeps meowing in there.
+---
+TTTTTTTTTT1TTTTTTTTT
+T........h=hhhhhhhhT
+T........h=hhhhhhhhT
+T........h=hhhhhhhhT
+T........h=hhhhhhhhT
+Thhhhhhhhh=hhhhhhhhT
+Thhh=======hhhhhhhhT
+Thhh=hhhhhhhhhhhhhhT
+Thhh=hhhhhhh......hT
+Thhh=hhhhhhh...r..hT
+Thhr=hhhhhhh....r.hT
+Thhh=hhhhhhh......hT
+Thhh=hhhhhhhhhhhhhhT
+Thhh=hhhhhhhhhhhhhhT
+Thhh============hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhrhhhhhhh=hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhhhhhhhhh=hhhT
+Thhhhhhhh=======hhhT
+Thhhhhhhh=hhhhhhhhhT
+Thhhhrhhh=hhhhhhhhhT
+Thhhhhhhh=hhhrhhhhhT
+Thhhhhhhh=hhhhhhhhhT
+Thhhhhhhh=hhhhhhhhhT
+T^^^^^^^^=^^^^^^^^^T
+T^^^^^^^^=^^^^^^^^^T
+T........--........T
+T........--........T
+T.,,,,,,.--.,,,,,,.T
+T.,,,,,,.--.,,,,,,.T
+T.,,,,,,.--.,,,,,,.T
+T.,,,,,,.--.,,,,,,.T
+T........--........T
+TTTTTTTTTT2TTTTTTTTT

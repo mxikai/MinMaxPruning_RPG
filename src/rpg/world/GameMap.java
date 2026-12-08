@@ -21,9 +21,12 @@ import java.util.Map;
  *   ~  water          b  bridge/dock    T  tree      P  palm tree
  *   D  dead tree      r  rock           ^  cliff     f  fence
  *   _  cave floor     #  cave wall      o  cave mouth (exit)
+ *   c  red carpet     w  castle wall    h  wheat (counts as tall grass)
+ *   F  fountain       Y  black cat statue
  *
  *   Buildings are rectangles of one capital letter (door = bottom middle):
  *   I  inn    S  shop    B  blacksmith    G  training ground    H  house
+ *   K  palace (just for looks: put an exit tile right below its door)
  *
  *   1-9  exits: walk onto one to travel (see "exit N = map M" lines)
  *
@@ -40,6 +43,10 @@ import java.util.Map;
  *   npc X Y = Name ; recruit ; wins 2 ; line one | line two
  *   boss X Y = Warden Barnacle
  *   start = X Y       (where a new game begins)
+ *   intro = line | line            (said the first time you arrive)
+ *   lock 2 = boss:Sheriff Scowl + boss:Larry ; message   (exit 2 stays shut
+ *                                   until ALL those flags are set)
+ *   npc X Y = Name ; ending ; - ; line | line    (talking rolls the credits)
  */
 public final class GameMap {
 
@@ -65,6 +72,8 @@ public final class GameMap {
     public final Map<Long, String> chests = new HashMap<>();
     public final List<Npc> npcs = new ArrayList<>();
     public final List<Building> buildings = new ArrayList<>();
+    public final Map<Character, String[]> locks = new HashMap<>(); // '2' -> {flags, message}
+    public String[] intro;
 
     public static final class Npc {
         public final String name;
@@ -107,6 +116,7 @@ public final class GameMap {
                 case 'S': return "Shop";
                 case 'B': return "Blacksmith";
                 case 'G': return "Training Ground";
+                case 'K': return "Palace";
                 default: return "House";
             }
         }
@@ -193,6 +203,14 @@ public final class GameMap {
             case "boss":
                 npcs.add(new Npc(value, "boss", "-", new String[0], Integer.parseInt(l[1]), Integer.parseInt(l[2])));
                 break;
+            case "intro":
+                intro = value.split("\\s*\\|\\s*");
+                break;
+            case "lock": {
+                String[] f = value.split(";", 2);
+                locks.put(l[1].charAt(0), new String[] {f[0].trim(), f.length > 1 ? f[1].trim() : "It's locked."});
+                break;
+            }
             case "start": {
                 String[] v = value.split("\\s+");
                 startX = Integer.parseInt(v[0]);
@@ -210,7 +228,7 @@ public final class GameMap {
         for (int y = 0; y < height; y++) {
             for (int x = 0; x < width; x++) {
                 char c = tiles[y][x];
-                if (used[y][x] || "ISBGH".indexOf(c) < 0) {
+                if (used[y][x] || "ISBGHK".indexOf(c) < 0) {
                     continue;
                 }
                 int w = 0;
@@ -246,7 +264,27 @@ public final class GameMap {
     /** Can you stand here? (NPCs and chests are checked by MapScene.) */
     public boolean walkable(int x, int y) {
         char c = at(x, y);
-        return ".,\"=:-b_".indexOf(c) >= 0 || isExit(x, y);
+        return ".,\"=:-b_ch".indexOf(c) >= 0 || isExit(x, y);
+    }
+
+    /** Tall grass or wheat: where wild cats hide. */
+    public boolean isGrass(int x, int y) {
+        char c = at(x, y);
+        return c == '"' || c == 'h';
+    }
+
+    /** Flags still missing before exit `c` opens (empty = open). */
+    public List<String> missingForLock(char c, java.util.Set<String> flags) {
+        List<String> missing = new ArrayList<>();
+        String[] lock = locks.get(c);
+        if (lock != null) {
+            for (String f : lock[0].split("\\+")) {
+                if (!flags.contains(f.trim())) {
+                    missing.add(f.trim());
+                }
+            }
+        }
+        return missing;
     }
 
     public Building buildingAt(int x, int y) {

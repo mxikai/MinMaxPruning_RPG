@@ -23,7 +23,7 @@ public final class PartyRules {
 
     /** Tank's Taunt also bashes EVERY enemy for this much of its attack. */
     public static final double TAUNT_BASH = 0.6;
-    
+
     /** Items heal this fraction of max HP. */
     public static final double ITEM_HEAL = 0.40;
 
@@ -263,7 +263,7 @@ public final class PartyRules {
         advanceTurn(n);
         return n;
     }
-
+    
     /** Damage from attacker `a` to target `t`. */
     public int damage(PartyState s, int a, int t, double power, boolean ignoreDef, double roll,
                       boolean dodged, boolean expected) {
@@ -271,7 +271,10 @@ public final class PartyRules {
         Cat def = cats[t];
         double dmg = power * DAMAGE_SCALE;
         if (!ignoreDef) {
-            dmg *= 20.0 / (20.0 + def.def);
+            // armor grows with the attacker's level too, so defense matters
+            // the same amount at level 5 and at level 35
+            double pierce = 20.0 * (1 + 0.08 * (atk.level - 1));
+            dmg *= pierce / (pierce + def.def);
         }
         if (atk.cls.beats(def.cls)) {
             dmg *= 1.5;                       // counter loop

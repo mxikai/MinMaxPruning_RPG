@@ -1,0 +1,38 @@
+name = Port of Purr
+ground = sand
+city = 1
+level = 1-5
+start = 15 12
+lock 1 = never ; Not today! Today Port of Purr is having a festival.
+lock 2 = never ; The docks are open, and the boats are full of fish. Nobody pays taxes anymore!
+sign 14 6 = Port of Purr. Where the fish are free. (They really are free now!)
+sign 27 15 = The old tax booth. Now: Larry's fish-cleaning station.
+npc 15 15 = Pop Cat ; ending ; - ; You came back! Look at the port! The boats, the bread, the fish! | Everyone from all seven cities came for the festival. | Ruler or not... you'll always be our neighbour.
+npc 13 10 = Innkeeper ; talk ; - ; Free beds for the ruler! Forever! | ...Okay, a discount. A big one.
+npc 18 13 = Shopkeeper ; talk ; - ; Bread for everyone, North and South! | The bakers in Toastland sent ten carts of it.
+npc 7 8 = Blacksmith ; talk ; - ; I'm melting the King's statue into fishing hooks. | Best idea I've ever had.
+npc 26 15 = Larry ; talk ; - ; ... | This isn't over. | ...Can I at least have one fish?
+npc 22 15 = Royal Blade ; talk ; - ; I used to collect taxes here. | Now I collect seashells. It's much nicer.
+---
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+TT..HHHH.IIIII.......HHHH...TT
+TT..HHHH.IIIII.SSSSS.HHHH...TT
+TT..HHHH.IIIII.SSSSS.HHHH...TT
+TT....=..IIIII.SSSSS...=....TT
+TT....=....=.....=.....=....TT
+1============================T
+TT.=.,......,..=.,......,.=.TT
+TT.=BBBBB,...,.=.,..GGGGGG=.TT
+TT.=BBBBB.,.,..=.,..GGGGGG=.TT
+TT.=BBBBB.,.,..=..,.GGGGGG=.TT
+TT.=BBBBB.,,.,.=..,.GGGGGG=.TT
+TT.=,.=........=.....,.=.,=.TT
+TT==========================TT
+T.P....P....P..=...P....P....T
+r::::::::::::::::::::::::::::2
+r:::::::::::::::::::::::::rrrr
+~~~~~~~~~~~~~~bb~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~bb~~~~~~~~~~~~~~
+~~~~~~~~~~bbbbbbbbbb~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

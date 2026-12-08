@@ -1,0 +1,42 @@
+name = North Trondia
+ground = meadow
+city = 5
+level = 20-25
+exit 1 = route5 2
+exit 2 = route6 1
+exit 3 = route7 1
+intro = * North Trondia. White walls, gold roofs, and a fountain that sprays perfume. | * Across the river you can see South Trondia's broken clock tower. | * Nobody here seems to look that way.
+sign 16 18 = SOUTH: the stone bridge (Route 5) to the Republic of Choco.
+sign 1 7 = WEST: the Ring Road (Route 6) to Toastland.
+sign 2 17 = SOUTH-WEST: the Royal Avenue (Route 7) to CatPital. Guarded by Mayor Goldwhisker.
+chest 28 10 = dabloons 500
+chest 28 17 = bread 3
+npc 10 12 = Microwave ; recruit ; dabloons 600 ; Mmmmmmmmmmm. I am Microwave. I heat things. With magic. | My magic costs 600 Dabloons. North Trondia prices, sorry. ; BEEP! Payment accepted. Mmmmmmm. Let's go.
+npc 19 10 = Kevin ; recruit ; wins 4 ; I'm Kevin. I heal the rich cats here. They never say thank you. | Win 4 battles and I'll know you'll actually need me. ; You fight for everyone, not just the gold roofs. I'm coming!
+npc 8 17 = Bombocat ; recruit ; boss Mayor Goldwhisker ; The Mayor keeps the South poor so the North stays rich. I'm sick of guarding his gold. | Beat Goldwhisker and I'll guard YOU instead. ; The Mayor's done! BOOM. I'm Bombocat, and I'm on your side now.
+npc 13 9 = Shopkeeper ; talk ; - ; Mayor Goldwhisker hunts Healers AND Tanks. Twice the damage to both! | Your Catalysts and Swordscats should do the hitting.
+npc 3 17 = Royal Blade ; talk ; - ; This avenue is for nobles only. | The Mayor will see you out.
+boss 1 16 = Mayor Goldwhisker
+---
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T.................ffffff.....T
+T,......Tfffff,,,T......,...TT
+T.IIIIII..........BBBBBB.....T
+T.IIIIII.SSSSS....BBBBBB.HHHHT
+T.IIIIII.SSSSS....BBBBBB.HHHHT
+T.IIIIII.SSSSS....BBBBBB.HHHHT
+T.IIIIII.SSSSS....BBBBBB.HHHHT
+2----------------------------T
+T..............-.............T
+T.......,..---------.........T
+T.GGGGGG...-,-----,-.........T
+T.GGGGGG...----F----HHHH.HHHHT
+T.GGGGGG.,.-,-----,-HHHH.HHHHT
+T.GGGGGG...---------HHHH.HHHHT
+T.GGGGGG.......-....HHHH.HHHHT
+3----------------------------T
+T...,.....,....-....,.....,..T
+T..............-.............T
+~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~1~~~~~~~~~~~~~~

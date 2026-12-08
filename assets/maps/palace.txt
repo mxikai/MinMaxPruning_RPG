@@ -1,0 +1,25 @@
+name = Larry's Palace
+ground = meadow
+city = 7
+level = 30-35
+exit 1 = catpital 4
+intro = * The throne room is cold and quiet. | * At the far end, on a throne far too big for him, sits a black cat with huge ears. | * He does not look impressed.
+npc 7 9 = Royal Medic ; talk ; - ; The King is... in a mood today. | He doesn't heal. He doesn't need to. He hits every kind of cat twice as hard.
+boss 10 3 = Larry
+---
+wwwwwwwwwwwwwwwwwwww
+wwwwwwwwwwwwwwwwwwww
+w-------Y---Y------w
+w---------c--------w
+w---w-----c----w---w
+w---------c--------w
+w---------c--------w
+w---------c--------w
+w---w-----c----w---w
+w---------c--------w
+w---------c--------w
+w---------c--------w
+w---w-----c----w---w
+w---------c--------w
+w---------c--------w
+wwwwwwwwww1wwwwwwwww

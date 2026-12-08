@@ -1,0 +1,43 @@
+name = Toastland
+ground = meadow
+city = 6
+level = 25-30
+exit 1 = route6 2
+exit 2 = route8 1
+exit 3 = route10 2
+intro = * Toastland. Golden wheat as far as the eye can see. | * Every bakery is full. Every bakery is locked. | * A sign on the biggest manor says: PROPERTY OF DUCHESS BRIOCHE. NO CRUMBS.
+sign 28 9 = EAST: the Ring Road (Route 6) to North Trondia.
+sign 26 21 = SOUTH-EAST: the Wheat Road (Route 8) to CatPital. Guarded by Duchess Brioche.
+sign 7 21 = The Old Tunnel. Under the mountains to BatCat Cave.
+chest 13 4 = dabloons 800
+chest 1 14 = bread 4
+npc 6 12 = Creamy ; recruit ; dabloons 1200 ; Creamy, royal pastry nurse. The nobles pay me in gold. | Match it: 1200 Dabloons, and I'll heal for the rebels instead. ; Deal! Honestly, I would've come for 1000. Let's go!
+npc 14 12 = Truffles ; recruit ; bread 5 ; I'm Truffles. I guard the wheat fields... and I'm STARVING. | Bring me 5 Bread. Ironic, I know. ; Five whole loaves! You're the luckiest thing that's happened to me. My sword is yours.
+npc 27 12 = Toast ; recruit ; boss Duchess Brioche ; I'm Toast. The Duchess named this whole town after me, then locked me in her kitchen. | Take her down and I'll be the toughest cat on your team. ; Free at last! Toastland belongs to everyone now. Let's toast to that!
+npc 12 9 = Innkeeper ; talk ; - ; Duchess Brioche hunts Catalysts AND Swordscats. Double damage to both! | A Tank and a Healer will keep you standing.
+boss 28 20 = Duchess Brioche
+---
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+T..............-.............T
+Thhhhh.......,,-,.......HHHHHT
+T..............-.BBBBBB.HHHHHT
+T.IIIII.SSSS...-.BBBBBB.HHHHHT
+T.IIIII.SSSS...-.BBBBBB.HHHHHT
+T.IIIII.SSSS...-.BBBBBB.HHHHHT
+T.IIIII.SSSS...-.BBBBBB.HHHHHT
+T----------------------------1
+TT.....hhhhhhh.-.hhhhhhhhhh..T
+TT.....hhhhhhh.-.hhhhhhhhhh..T
+T......hhhhhhh.-.hhhhhhhhhh..T
+T......hhhhhhh.-.hhhhhhhhhh..T
+^^^^^^.........-.............T
+^^^^^^..GGGGGG.-.HHHH.HHHH...T
+^^^^^^..GGGGGG.-.HHHH.HHHH...T
+^^^^^^..GGGGGG.-.HHHH.HHHH...T
+^^^^^o..GGGGGG.-.HHHH.HHHH...T
+^^^^^3-----------------------2
+^^^^^o.....................T.T
+^^^^^^.hhhhhhhhhhhhhhhhhhhhhhT
+^^^^^^TTTTTTTTTTTTTTTTTTTTTTTT

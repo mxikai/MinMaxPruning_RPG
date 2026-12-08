@@ -1,0 +1,42 @@
+name = Route 4
+ground = meadow
+city = 0
+level = 13-17
+encounters = 14 : Breadstick, Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
+exit 1 = south_trondia 3
+exit 2 = republic_of_choco 1
+sign 8 28 = Route 4. NORTH: the Republic of Choco. Mind the rickety bridge!
+sign 8 1 = Route 4. SOUTH: South Trondia.
+chest 12 13 = dabloons 300
+chest 1 19 = bread 3
+---
+TTTTTTT2TTTTTTT
+T......=....,.T
+T.,....=......T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~.....=.....~T
+T~"""".=.""".~T
+T~"""".=.""".~T
+T~"""".=.""".~T
+T~.....=.....~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T......=."""""T
+T""""".=."""""T
+T""""".=."""""T
+T......=......T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T~~~~~~b~~~~~~T
+T......=...,..T
+T..,...=......T
+TTTTTTT1TTTTTTT

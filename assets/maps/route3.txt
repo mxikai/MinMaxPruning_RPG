@@ -1,0 +1,33 @@
+name = Route 3
+ground = scrub
+city = 0
+level = 8-12
+encounters = 13 : Peanut, Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
+exit 1 = batcat_cave 2
+exit 2 = south_trondia 2
+sign 2 11 = Route 3. EAST: South Trondia. The canyon passes right under CatPital's cliffs.
+sign 47 9 = Route 3. WEST: BatCat Cave.
+chest 24 16 = dabloons 250
+chest 46 17 = bread 2
+npc 24 12 = Royal Shieldguard ; talk ; - ; This checkpoint used to be ours. Now it's just rocks. | CatPital is right above these cliffs. You can't climb them. Nobody can.
+---
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^r^^^^^^^^^^^^^^^^
+T........D..........D........................D...T
+T."""""".......r.........."""""""""..............T
+T."""""".................."""""""""......r.......T
+T."""""".................."""""""""..............T
+T.""""""..=============...""""""""".........r....T
+T.""""""..=...........=..."""""""""..............T
+T.........=.""""""""..=...""""""""".=============T
+T.........=.""""""""..=.............=...D.......=T
+1==========.""""""""..=.............=...........=2
+T....r......""""""""..===============.""""""""...T
+T...........""""""""..................""""""""...T
+T.."""""...."""""""".fff=fff.D........""""""""...T
+T..""""".............f.....f..........""""""""...T
+T..""""".....D....r...........r.......""""""""...T
+T................................................T
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT

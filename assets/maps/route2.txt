@@ -1,0 +1,33 @@
+name = Route 2
+ground = sand
+city = 0
+level = 4-8
+encounters = 12 : Peanut, Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
+exit 1 = port_of_purr 2
+exit 2 = south_trondia 1
+sign 2 8 = Route 2. EAST: South Trondia. WEST: Port of Purr.
+sign 47 9 = Route 2. WEST: Port of Purr. The beach road the Warden used to block.
+chest 22 17 = dabloons 150
+chest 47 2 = bread 2
+npc 24 12 = Shopkeeper ; talk ; - ; I fish off this pier every day. | Strays sleep in the beach grass. A sleepy little mage called Peanut naps around here...
+---
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T................................................T
+T.."""""""".......r......P.......................T
+T..""""""""...P..................""""""""""""....T
+T..""""""""......................""""""""""""..P.T
+T.."""""""".===================..""""""""""""....T
+T.."""""""".=.................=..""""""""""""....T
+T...........=..""""""""""""...=..""""""""""""....T
+T.....r.....=..""""""""""""...=..................T
+1============..""""""""""""...=........r.........T
+T..............""""""""""""...===================2
+T..."""""".......................................T
+T:::"""""":::::::::::b::::::::::::::"""""""""::::T
+T:P:::::::::::::P::::b:::::P::::::::""""""""":P::T
+T::::::::P:::::::::::b:::::::::P:::::::::::::::::T
+~~~~~~~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~bbb~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

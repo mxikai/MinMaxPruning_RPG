@@ -1,0 +1,33 @@
+name = Route 6
+ground = meadow
+city = 0
+level = 23-27
+encounters = 13 : Tofu, Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
+exit 1 = north_trondia 2
+exit 2 = toastland 1
+sign 47 8 = Route 6, the Ring Road. WEST: Toastland. Please keep off the flowers.
+sign 2 8 = Route 6. EAST: North Trondia. The towers of CatPital rise behind the cliffs.
+chest 47 2 = dabloons 600
+chest 29 14 = bread 4
+npc 25 10 = Innkeeper ; talk ; - ; What a lovely gazebo. Nobles only, of course. | Oh, you're not a noble? ...I won't tell.
+---
+TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT
+T................................................T
+T..ffffffffffff................ffffffffffff......T
+T...""""""""""....,,,,,,,,,,...."""""""""".......T
+T...""""""""""....,,,,,,,,,,...."""""""""".......T
+T...""""""""""....,,,,,,,,,,...."""""""""".......T
+T...""""""""""....,,,,,,,,,,...."""""""""".......T
+T................................................T
+T..............r........F........................T
+2------------------------------------------------1
+T................................r...............T
+T...,,,,,,,,,,....""""""""""..........""""""""...T
+T...,,,,,,,,,,....""""""""""..........""""""""...T
+T...,,,,,,,,,,....""""""""""..........""""""""...T
+T...,,,,,,,,,,....""""""""""..........""""""""...T
+T................ffffffffffff....................T
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

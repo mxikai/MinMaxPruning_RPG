@@ -1,0 +1,42 @@
+name = South Trondia
+ground = scrub
+city = 3
+level = 10-15
+exit 1 = route2 2
+exit 2 = route3 2
+exit 3 = route4 1
+intro = * South Trondia. Half of a city, split by a river. | * Across the water, North Trondia's gold roofs shine. On this side, the clock tower stopped years ago. | * A guard yells something about a curfew.
+sign 14 20 = South Trondia. The poor half of the river city. SOUTH: Route 2, back to Port of Purr.
+sign 1 10 = WEST: Route 3, the dry canyon to BatCat Cave.
+sign 16 5 = NORTH: the river bridge (Route 4) to the Republic of Choco. Closed by Sheriff Scowl.
+chest 27 20 = dabloons 200
+chest 1 19 = bread 2
+npc 9 12 = Citron ; recruit ; wins 3 ; Citron. I duel for coins in the alleys. Nobody pays me, though. | Win 3 battles and show me real swordwork. Then I'll follow you. ; Clean wins. Okay, you've got a blade at your back now.
+npc 24 18 = Mochi ; recruit ; bread 2 ; The market's been empty for months. The North eats our bread. | 2 Bread for my little brothers and I'll be your shield. ; They're eating! Okay. Where do I stand? In front? I'll stand in front.
+npc 4 12 = Clementine ; recruit ; boss Sheriff Scowl ; I patch up anyone who breaks curfew... that's everyone. | Sheriff Scowl guards the bridge north. Beat him and I'll come heal for you. ; The Sheriff's gone! I'm Clementine. Let's go heal a kingdom.
+npc 17 12 = Innkeeper ; talk ; - ; The Sheriff hunts sword-cats. He'll go for your Swordscats twice as hard! | Bring a Tank to soak his hits, and rest before you fight.
+npc 16 4 = Royal Blade ; talk ; - ; Curfew is at noon. It is always noon. | The Sheriff will deal with you, stray.
+boss 15 4 = Sheriff Scowl
+---
+~~~~~~~~~~~~~~~3~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~b~~~~~~~~~~~~~~
+T..............=.............T
+T.Dffff.D...HH.=..fffff....D.T
+T...........HH.=.............T
+T.IIIII......=.=..BBBBBB.....T
+T.IIIII.SSSS.=.=..BBBBBB.HHH.T
+T.IIIII.SSSS.=.=..BBBBBB.HHH.T
+T.IIIII.SSSS.=.=..BBBBBB.HHH.T
+2============================T
+T..............=............DT
+T..GGGGGG.HHH..=.D...........T
+T..GGGGGG.HHH..=...HHHH.HHHH.T
+Tr.GGGGGG.HHH..=,..HHHH.HHHHrT
+T..GGGGGG..=...=.,.HHHH.HHHH.T
+T============================T
+T..............=.............T
+T...D~~..r....D=....r....D...T
+T..............=.....~~......T
+TTTTTTTTTTTTTTT1TTTTTTTTTTTTTT

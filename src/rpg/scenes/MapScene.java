@@ -78,10 +78,21 @@ public class MapScene extends Scene {
 
     @Override
     public void enter() {
+        List<String> lines = new ArrayList<>();
         if (intro != null) {
-            String[] lines = intro.split("\n");
+            for (String l : intro.split("\n")) {
+                lines.add(l);
+            }
             intro = null;
-            dialog.say(lines);
+        }
+        // the first time you ever arrive here, the map can say something
+        if (map.intro != null && save.flags.add("visited:" + map.id)) {
+            for (String l : map.intro) {
+                lines.add(l);
+            }
+        }
+        if (!lines.isEmpty()) {
+            dialog.say(lines.toArray(new String[0]));
         }
     }
 
@@ -184,7 +195,14 @@ public class MapScene extends Scene {
     /** Called every time the player finishes a step onto a new tile. */
     private void onStep() {
         if (map.isExit(tx, ty)) {
-            String[] ex = map.exits.get(map.at(tx, ty));
+            char exitChar = map.at(tx, ty);
+            if (!map.missingForLock(exitChar, save.flags).isEmpty()) {
+                tx -= dirX; // still locked: step back
+                ty -= dirY;
+                dialog.say("* " + map.locks.get(exitChar)[1]);
+                return;
+            }
+            String[] ex = map.exits.get(exitChar);
             if (ex == null || !new java.io.File("assets/maps/" + ex[0] + ".txt").exists()) {
                 // that map isn't built yet: step back
                 tx -= dirX;
@@ -195,7 +213,7 @@ public class MapScene extends Scene {
             game.setScene(arriveAt(game, ex[0], ex[1].charAt(0)));
             return;
         }
-        if (map.at(tx, ty) == '"' && map.encounterRate > 0 && rng.nextInt(100) < map.encounterRate) {
+        if (map.isGrass(tx, ty) && map.encounterRate > 0 && rng.nextInt(100) < map.encounterRate) {
             wildBattle();
         }
     }
@@ -256,6 +274,18 @@ public class MapScene extends Scene {
         }
         if (n.kind.equals("recruit")) {
             talkToRecruit(n);
+            return;
+        }
+        if (n.kind.equals("ending")) {
+            String[] lines = new String[n.lines.length];
+            for (int i = 0; i < lines.length; i++) {
+                lines[i] = n.name + ": " + n.lines[i];
+            }
+            dialog.say(lines).ask(c -> {
+                if (c == 0) {
+                    game.setScene(new CreditsScene(game));
+                }
+            }, "The End", "Keep walking");
             return;
         }
         String[] lines = new String[n.lines.length];
@@ -500,6 +530,25 @@ public class MapScene extends Scene {
         }
         game.setScene(this);
         dialog.say(lines.toArray(new String[0]));
+        if (save.flags.contains("boss:Larry") && save.flags.add("ending")) {
+            dialog.then(this::finale);
+        }
+    }
+
+    /** Larry is beaten: the kingdom is free. Back to where it all started. */
+    private void finale() {
+        save.healAll();
+        save.respawnMap = "port_of_purr_free";
+        save.respawnX = -1;
+        String me = save.player().name;
+        MapScene home = new MapScene(game, "port_of_purr_free", -1, -1);
+        home.withIntro("* Larry's crown rolls across the throne room floor and stops at your feet.\n"
+                + "* The royal guards look at each other... and drop their spears.\n"
+                + "* Word spreads from CatPital to every town: the tyrant is gone.\n"
+                + "* The cats of the North and the South choose a new ruler. They choose " + me + ".\n"
+                + "* One season later...\n"
+                + "* " + me + " comes home to Port of Purr.");
+        game.setScene(home);
     }
 
     /** Everyone fainted: wake up at the last inn, lose half your Dabloons. */

@@ -86,13 +86,13 @@ public final class MapRenderer {
             // an exit looks like whatever path is next to it
             for (int[] d : new int[][] {{0, 1}, {0, -1}, {1, 0}, {-1, 0}}) {
                 char n = map.at(x + d[0], y + d[1]);
-                if ("=:-_b".indexOf(n) >= 0) {
+                if ("=:-_bc".indexOf(n) >= 0) {
                     return n == 'b' ? '=' : n;
                 }
             }
             return '.';
         }
-        if ("ISBGHTPDrf,\"".indexOf(c) >= 0) {
+        if ("ISBGHKTPDrf,\"FYh".indexOf(c) >= 0) {
             return '.';
         }
         if (c == '#' || c == 'o') {
@@ -114,6 +114,8 @@ public final class MapRenderer {
             case 'b': drawBridge(g, x, y); break;
             case '_': drawPath(g, x, y, new Color(132, 116, 104), new Color(104, 90, 82), '_'); break;
             case '^': drawCliff(g, x, y); break;
+            case 'c': drawCarpet(g, x, y); break;
+            case 'w': drawCobble(g, px, py); break;
             default: drawGrass(g, px, py, x, y);
         }
         if (real == ',') {
@@ -126,6 +128,41 @@ public final class MapRenderer {
         }
         if (real == '"') {
             drawTallGrass(g, px, py);
+        }
+        if (real == 'h') {
+            drawWheat(g, px, py);
+        }
+    }
+
+    /** Red royal carpet with gold edges. */
+    private void drawCarpet(Graphics2D g, int x, int y) {
+        int px = x * T;
+        int py = y * T;
+        g.setColor(new Color(176, 36, 52));
+        g.fillRect(px, py, T, T);
+        g.setColor(new Color(150, 26, 42));
+        g.fillRect(px + (x % 2) * 8, py + (y % 2) * 8, 8, 8);
+        g.setColor(new Color(236, 188, 64));
+        if (map.at(x - 1, y) != 'c') {
+            g.fillRect(px, py, 2, T);
+        }
+        if (map.at(x + 1, y) != 'c') {
+            g.fillRect(px + T - 2, py, 2, T);
+        }
+    }
+
+    /** Golden wheat: walkable, and wild cats hide in it like tall grass. */
+    private void drawWheat(Graphics2D g, int px, int py) {
+        g.setColor(new Color(214, 170, 64));
+        g.fillRect(px, py, T, T);
+        for (int i = 0; i < 4; i++) {
+            int sx = px + 1 + i * 4;
+            g.setColor(new Color(170, 124, 40));
+            g.fillRect(sx + 1, py + 6, 1, 10);
+            g.setColor(new Color(246, 214, 108));
+            g.fillRect(sx, py + 2 + (i % 2) * 2, 3, 5);
+            g.setColor(new Color(190, 140, 44));
+            g.fillRect(sx + 1, py + 3 + (i % 2) * 2, 1, 3);
         }
     }
 
@@ -291,8 +328,67 @@ public final class MapRenderer {
             case 'f': drawFence(g, x, y); break;
             case '#': drawCaveWall(g, x, y); break;
             case 'o': drawCaveMouth(g, px, py); break;
+            case 'w': drawCastleWall(g, x, y); break;
+            case 'F': drawFountain(g, px, py); break;
+            case 'Y': drawStatue(g, px, py); break;
             default:
         }
+    }
+
+    /** Grey palace bricks with a gold trim on top. */
+    private void drawCastleWall(Graphics2D g, int x, int y) {
+        int px = x * T;
+        int py = y * T;
+        g.setColor(new Color(150, 150, 170));
+        g.fillRect(px, py, T, T);
+        g.setColor(new Color(118, 118, 140));
+        for (int row = 0; row < 4; row++) {
+            g.fillRect(px, py + row * 4 + 3, T, 1);
+            int off = (row % 2) * 4;
+            g.fillRect(px + off, py + row * 4, 1, 3);
+            g.fillRect(px + off + 8, py + row * 4, 1, 3);
+        }
+        if (map.at(x, y - 1) != 'w') {
+            g.setColor(new Color(236, 188, 64));
+            g.fillRect(px, py, T, 2);
+        }
+        if (map.at(x, y + 1) != 'w') {
+            g.setColor(OUTLINE);
+            g.fillRect(px, py + T - 1, T, 1);
+        }
+    }
+
+    private void drawFountain(Graphics2D g, int px, int py) {
+        g.setColor(OUTLINE);
+        g.fillOval(px, py + 2, 16, 13);
+        g.setColor(new Color(220, 220, 230));
+        g.fillOval(px + 1, py + 3, 14, 11);
+        g.setColor(new Color(90, 170, 240));
+        g.fillOval(px + 3, py + 5, 10, 7);
+        g.setColor(new Color(220, 220, 230));
+        g.fillRect(px + 7, py - 2, 2, 9);
+        g.setColor(new Color(200, 236, 255));
+        g.fillRect(px + 5, py - 3, 6, 2);
+        g.fillRect(px + 4, py, 1, 3);
+        g.fillRect(px + 11, py, 1, 3);
+    }
+
+    /** A black cat statue on a gold pedestal (it's Larry, of course). */
+    private void drawStatue(Graphics2D g, int px, int py) {
+        g.setColor(new Color(0, 0, 0, 60));
+        g.fillRect(px + 2, py + 14, 14, 2);
+        g.setColor(new Color(196, 150, 48));
+        g.fillRect(px + 2, py + 11, 12, 4);
+        g.setColor(new Color(236, 188, 64));
+        g.fillRect(px + 3, py + 11, 10, 1);
+        g.setColor(new Color(28, 26, 34));
+        g.fillOval(px + 4, py + 4, 8, 8);
+        g.fillRect(px + 3, py - 4, 10, 8);
+        g.fillPolygon(new int[] {px + 1, px + 5, px + 6}, new int[] {py - 8, py - 3, py - 1}, 3);
+        g.fillPolygon(new int[] {px + 15, px + 11, px + 10}, new int[] {py - 8, py - 3, py - 1}, 3);
+        g.setColor(new Color(236, 214, 90));
+        g.fillRect(px + 5, py - 1, 2, 1);
+        g.fillRect(px + 9, py - 1, 2, 1);
     }
 
     private void drawTree(Graphics2D g, int px, int py, int x, int y) {
@@ -403,12 +499,17 @@ public final class MapRenderer {
             case 'I': roof = new Color(220, 72, 64); roofDark = new Color(136, 40, 40); break;
             case 'S': roof = new Color(72, 124, 220); roofDark = new Color(40, 66, 140); break;
             case 'B': roof = new Color(108, 108, 126); roofDark = new Color(66, 66, 82); break;
+            case 'K': roof = new Color(196, 40, 56); roofDark = new Color(236, 188, 64); break;
             default:
                 roof = poor ? new Color(156, 108, 74) : new Color(244, 196, 64);
                 roofDark = poor ? new Color(98, 66, 48) : new Color(168, 120, 32);
         }
         Color wall = poor ? new Color(222, 200, 160) : new Color(244, 236, 220);
         Color wallDark = poor ? new Color(176, 152, 118) : new Color(210, 198, 176);
+        if (b.type == 'K') {
+            wall = new Color(176, 176, 196);
+            wallDark = new Color(130, 130, 152);
+        }
         int roofH = Math.max(T, h * 9 / 20);
 
         // shadow
@@ -443,6 +544,28 @@ public final class MapRenderer {
         if (poor && b.type == 'H') { // patched roof
             g.setColor(new Color(132, 150, 92));
             g.fillRect(x + w / 3, y + 6, 4, 3);
+        }
+        if (b.type == 'K') { // two towers with cat-ear spires + banners
+            for (int tx : new int[] {x - 4, x + w - 14}) {
+                g.setColor(OUTLINE);
+                g.fillRect(tx - 1, y - 9, 20, h + 8);
+                g.setColor(wall);
+                g.fillRect(tx, y - 8, 18, h + 6);
+                g.setColor(wallDark);
+                g.fillRect(tx + 14, y - 8, 4, h + 6);
+                g.setColor(new Color(196, 40, 56));
+                g.fillRect(tx + 6, y + 8, 6, 14);
+                g.setColor(new Color(236, 188, 64));
+                g.fillRect(tx + 6, y + 8, 6, 2);
+                g.fillRect(tx + 8, y + 13, 2, 4);
+                for (int side = 0; side < 2; side++) {
+                    int ex = tx + 1 + side * 10;
+                    g.setColor(OUTLINE);
+                    g.fillPolygon(new int[] {ex - 1, ex + 3, ex + 8}, new int[] {y - 8, y - 20, y - 8}, 3);
+                    g.setColor(new Color(236, 188, 64));
+                    g.fillPolygon(new int[] {ex + 1, ex + 3, ex + 6}, new int[] {y - 9, y - 16, y - 9}, 3);
+                }
+            }
         }
         // windows
         int wy = y + roofH + 3;
@@ -495,6 +618,13 @@ public final class MapRenderer {
                 g.setColor(new Color(210, 210, 216));
                 g.fillRect(x + w - 9, y - 9, 2, 2);
                 g.fillRect(x + w - 7, y - 12, 2, 2);
+                break;
+            case 'K': // crown
+                g.setColor(new Color(236, 188, 64));
+                g.fillRect(sx, sy + 3, 8, 3);
+                g.fillRect(sx, sy + 1, 1, 2);
+                g.fillRect(sx + 3, sy + 1, 2, 2);
+                g.fillRect(sx + 7, sy + 1, 1, 2);
                 break;
             default: // house: paw
                 g.setColor(new Color(150, 110, 80));
