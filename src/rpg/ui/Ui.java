@@ -176,8 +176,63 @@ public final class Ui {
     public static void bar(Graphics2D g, int x, int y, int w, int h, int value, int max, Color fill, Color back) {
         g.setColor(back);
         g.fillRect(x, y, w, h);
-        int fw = (int) ((float) value / max * w);
+        int fw = max <= 0 ? 0 : Math.max(0, Math.min(w, w * value / max));
         g.setColor(fill);
         g.fillRect(x, y, fw, h);
+    }
+
+    private static final String[] HEART = {
+        ".rr.rr.",
+        "rrrrrrr",
+        "rrrrrrr",
+        ".rrrrr.",
+        "..rrr..",
+        "...r...",
+    };
+
+    /** The little red heart used as a menu cursor. */
+    public static void heart(Graphics2D g, int x, int y) {
+        g.setColor(RED);
+        for (int r = 0; r < HEART.length; r++) {
+            for (int c = 0; c < HEART[r].length(); c++) {
+                if (HEART[r].charAt(c) == 'r') {
+                    g.fillRect(x + c, y + r, 1, 1);
+                }
+            }
+        }
+    }
+
+    /** Stats strip along the top of the screen. */
+    public static void hud(Graphics2D g, GameData d) {
+        g.setColor(new Color(0, 0, 0, 200));
+        g.fillRect(0, 0, 320, 13);
+        int x = 4;
+        text(g, d.name.toUpperCase(), x, 2, SMALL, Color.WHITE);
+        x += 58;
+        text(g, "HP", x, 2, SMALL, Color.WHITE);
+        bar(g, x + 12, 4, 36, 6, d.hp, GameData.MAX_HP, YELLOW, RED);
+        text(g, d.hp + "", x + 52, 2, SMALL, Color.WHITE);
+        x += 72;
+        text(g, "ST", x, 2, SMALL, Color.WHITE);
+        bar(g, x + 12, 4, 30, 6, d.stamina, GameData.MAX_STAMINA, GREEN, DARK);
+        text(g, d.stamina + "", x + 46, 2, SMALL, Color.WHITE);
+        x += 66;
+        text(g, d.gold + "G", x, 2, SMALL, YELLOW);
+        x += 34;
+        text(g, d.weapon.label, x, 2, SMALL, Color.WHITE);
+        if (d.hasCrown) {
+            text(g, "*", 312, 2, SMALL, YELLOW);
+        }
+    }
+
+    /** Draws an options list with the heart next to the selected one. */
+    public static void options(Graphics2D g, String[] opts, int selected, int x, int y) {
+        for (int i = 0; i < opts.length; i++) {
+            Color c = i == selected ? YELLOW : Color.WHITE;
+            text(g, opts[i], x + 12, y + i * 14, FONT, c);
+            if (i == selected) {
+                heart(g, x + 1, y + i * 14 + 2);
+            }
+        }
     }
 }
