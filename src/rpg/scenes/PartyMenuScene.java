@@ -17,7 +17,7 @@ import rpg.world.PartyData;
 /**
  * Press X on the map: see every cat you own and swap who fights.
  *   Up/Down = choose    Z = pick, then Z on another cat to swap them    X = back
- * Your own cat always stays in slot 1.
+ * Any cat can swap between the party and the bench.
  */
 public class PartyMenuScene extends Scene {
 
@@ -55,9 +55,7 @@ public class PartyMenuScene extends Scene {
                 game.setScene(back);
             }
         } else if (isConfirm(e)) {
-            if (sel == 0) {
-                note = "You always lead your party!";
-            } else if (swapFrom < 0) {
+            if (swapFrom < 0) {
                 swapFrom = sel;
                 note = "Swap " + all().get(sel).name + " with...?";
             } else {
@@ -78,8 +76,19 @@ public class PartyMenuScene extends Scene {
             note = "";
             return;
         }
-        Member ma = all().get(a);
-        Member mb = all().get(b);
+        List<Member> cats = all();
+        Member ma = cats.get(a);
+        Member mb = cats.get(b);
+        int activeCount = save.party.size();
+        if ((a < activeCount) != (b < activeCount)) {
+            Member leaving = a < activeCount ? ma : mb;
+            Member joining = a < activeCount ? mb : ma;
+            if (leaving.hp > 0 && joining.hp == 0
+                    && save.party.stream().noneMatch(cat -> cat != leaving && cat.hp > 0)) {
+                note = "Keep at least one cat standing in your party.";
+                return;
+            }
+        }
         set(a, mb);
         set(b, ma);
         note = ma.name + " and " + mb.name + " swapped places.";
@@ -141,8 +150,10 @@ public class PartyMenuScene extends Scene {
         Ui.paragraph(g, traitText(m.trait), 148, 126, 160, Ui.SMALL, Color.WHITE);
         Ui.text(g, "Skill: " + m.cls.skill, 148, 150, Ui.SMALL, Ui.YELLOW);
         Ui.paragraph(g, skillText(m), 148, 160, 160, Ui.SMALL, Color.WHITE);
-        Ui.text(g, sel < save.party.size() ? "In your party" : "On the bench", 148, 198, Ui.SMALL,
-                sel < save.party.size() ? Ui.GREEN : Ui.GREY);
+        boolean active = sel < save.party.size();
+        String location = active ? "In your party" : "On the bench";
+        Ui.text(g, (m.isPlayer ? "Your cat - " : "") + location, 148, 198, Ui.SMALL,
+                active ? Ui.GREEN : Ui.GREY);
 
         Ui.text(g, note.isEmpty() ? "Up/Down choose    Z swap    X back" : note, 8, 224, Ui.SMALL,
                 note.isEmpty() ? Ui.GREY : Ui.ORANGE);

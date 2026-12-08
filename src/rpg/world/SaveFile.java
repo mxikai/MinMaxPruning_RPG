@@ -115,6 +115,9 @@ public final class SaveFile {
             }
             readMembers(p, "party", party.party, 1, PartyData.PARTY_SIZE);
             readMembers(p, "bench", party.bench, 0, p.size());
+            if (party.all().stream().filter(cat -> cat.isPlayer).count() != 1) {
+                throw new IOException("Expected one starter cat in the save.");
+            }
             for (String key : p.stringPropertyNames()) {
                 if (key.startsWith("flag.")) {
                     party.flags.add(key.substring("flag.".length()));
@@ -143,6 +146,7 @@ public final class SaveFile {
             p.setProperty(key + "name", m.name);
             p.setProperty(key + "class", m.cls.name());
             p.setProperty(key + "trait", m.trait.name());
+            p.setProperty(key + "player", Boolean.toString(m.isPlayer));
             putInt(p, key + "level", m.level);
             putInt(p, key + "exp", m.exp);
             putInt(p, key + "weapon", m.weaponTier);
@@ -162,9 +166,11 @@ public final class SaveFile {
             if (level < 1) {
                 throw new IllegalArgumentException("Invalid member level.");
             }
+            // Before the starter could move, saves always put them in the first party slot.
+            boolean legacyPlayer = group.equals("party") && i == 0;
+            boolean player = Boolean.parseBoolean(p.getProperty(key + "player", Boolean.toString(legacyPlayer)));
             Member m = new Member(required(p, key + "name"), CatClass.valueOf(required(p, key + "class")),
-                    Trait.valueOf(required(p, key + "trait")), level, nonnegative(p, key + "weapon"),
-                    group.equals("party") && i == 0);
+                    Trait.valueOf(required(p, key + "trait")), level, nonnegative(p, key + "weapon"), player);
             m.exp = nonnegative(p, key + "exp");
             m.hp = nonnegative(p, key + "hp");
             m.stamina = nonnegative(p, key + "stamina");

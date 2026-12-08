@@ -13,7 +13,7 @@ public final class PartyData {
     public static final int PARTY_SIZE = 4;
     public static final int EXP_POTION_WINS = 3;
 
-    /** Up to 4 cats who fight. Index 0 is always you. */
+    /** Up to 4 cats who fight, in party menu order. */
     public final List<Member> party = new ArrayList<>();
     /** Everyone else you've recruited. */
     public final List<Member> bench = new ArrayList<>();
@@ -33,8 +33,12 @@ public final class PartyData {
     public int respawnX = -1;
     public int respawnY = -1;
 
+    /** The character created at the start, even when benched. */
     public Member player() {
-        return party.get(0);
+        return all().stream()
+                .filter(cat -> cat.isPlayer)
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException("The starter cat is missing."));
     }
 
     /** The cat walking on the map: the first party cat still standing. */
@@ -44,7 +48,7 @@ public final class PartyData {
                 return m;
             }
         }
-        return player();
+        return party.get(0);
     }
 
     public boolean owns(String name) {
