@@ -489,7 +489,7 @@ public final class MapRenderer {
         int w = b.r.width * T;
         int h = b.r.height * T;
         if (b.type == 'G') {
-            drawTraining(g, x, y, w, h);
+            drawTraining(g, x, y, w, h, b.doorX() * T);
             return;
         }
         boolean poor = map.ground.equals("scrub") || map.ground.equals("sand") || map.ground.equals("cave");
@@ -636,7 +636,7 @@ public final class MapRenderer {
     }
 
     /** Fenced dirt yard with straw practice dummies. */
-    private void drawTraining(Graphics2D g, int x, int y, int w, int h) {
+    private void drawTraining(Graphics2D g, int x, int y, int w, int h, int doorLeft) {
         g.setColor(new Color(206, 174, 122));
         g.fillRect(x, y, w, h);
         g.setColor(new Color(176, 140, 92));
@@ -646,8 +646,9 @@ public final class MapRenderer {
         }
         g.setColor(new Color(150, 102, 62));
         g.fillRect(x, y, w, 2);
-        g.fillRect(x, y + h - 2, w / 2 - 8, 2);
-        g.fillRect(x + w / 2 + 8, y + h - 2, w / 2 - 8, 2);
+        int doorRight = doorLeft + T;
+        g.fillRect(x, y + h - 2, doorLeft - x, 2);
+        g.fillRect(doorRight, y + h - 2, x + w - doorRight, 2);
         g.fillRect(x, y, 2, h);
         g.fillRect(x + w - 2, y, 2, h);
         for (int i = 0; i < 3; i++) {

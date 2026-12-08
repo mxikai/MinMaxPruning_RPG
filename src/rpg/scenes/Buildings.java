@@ -40,7 +40,7 @@ final class Buildings {
 
     private static void inn(MapScene s) {
         PartyData save = s.save();
-        int price = 10 * city(s);
+        int price = 5 * city(s);
         s.dialog().say("Innkeeper: Welcome, traveler! A warm bed is " + price + " Dabloons.")
                 .ask(c -> {
                     if (c != 0) {
@@ -62,8 +62,8 @@ final class Buildings {
 
     private static void shop(MapScene s) {
         PartyData save = s.save();
-        int breadPrice = city(s) <= 3 ? 30 : 45;
-        int potionPrice = city(s) <= 3 ? 45 : 65;
+        int breadPrice = city(s) <= 3 ? 25 : 35;
+        int potionPrice = city(s) <= 3 ? 35 : 50;
         s.dialog().say("Shopkeeper: What can I get you? (You have " + save.dabloons + " Dabloons.)")
                 .ask(c -> {
                     if (c == 0) {
@@ -95,7 +95,7 @@ final class Buildings {
     // ---- Blacksmith: weapon +1 ... +5 -----------------------------------------------
 
     static int upgradeCost(Member m) {
-        return 100 * (m.weaponTier + 1);
+        return 50 * (m.weaponTier + 1);
     }
 
     private static void blacksmith(MapScene s) {
@@ -136,7 +136,7 @@ final class Buildings {
 
     private static void training(MapScene s, boolean paid) {
         PartyData save = s.save();
-        int fee = 10 * city(s);
+        int fee = 5 * city(s);
         int cap = World.CITY_MAX_LEVEL[city(s)];
         if (!paid) {
             s.dialog().say("Trainer: A session costs " + fee + " Dabloons. Each spar costs every fighter 5 stamina.",

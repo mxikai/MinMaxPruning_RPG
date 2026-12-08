@@ -531,7 +531,7 @@ public class MapScene extends Scene {
         }
         lines.add(0, "* Your party earned " + exp + " EXP each." + (save.bench.isEmpty() ? "" : " (Bench: half.)"));
         if (!sparring) {
-            int coins = (boss ? 50 : 6) * totalLevel;
+            int coins = (boss ? 50 : 7) * totalLevel;
             save.dabloons += coins;
             lines.add(1, "* You found " + coins + " Dabloons!");
             for (String key : new ArrayList<>(save.counters.keySet())) {

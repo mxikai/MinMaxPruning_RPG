@@ -49,7 +49,7 @@ public final class Member {
 
     /** EXP needed to go from this level to the next (design doc 7.7). */
     public int expToNext() {
-        return 50 * level;
+        return 40 * level;
     }
 
     /** Adds EXP. Returns how many levels were gained. */
