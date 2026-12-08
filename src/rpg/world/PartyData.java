@@ -34,6 +34,16 @@ public final class PartyData {
         return party.get(0);
     }
 
+    /** The cat walking on the map: the first party cat still standing. */
+    public Member leader() {
+        for (Member m : party) {
+            if (m.hp > 0) {
+                return m;
+            }
+        }
+        return player();
+    }
+
     public boolean owns(String name) {
         for (Member m : all()) {
             if (m.name.equals(name)) {

@@ -581,8 +581,9 @@ public class MapScene extends Scene {
         for (int[] o : order) {
             if (o[1] < 0) {
                 int bob = moved > 0 && (moved / 4) % 2 == 0 ? 1 : 0;
-                drawWalker(g, save.player().spriteName(), playerPx - camX + T / 2, playerPy - camY + T - bob,
-                        faceLeft, save.player().cls);
+                Member lead = save.leader(); // fallen cats don't walk
+                drawWalker(g, lead.spriteName(), playerPx - camX + T / 2, playerPy - camY + T - bob,
+                        faceLeft, lead.cls);
             } else {
                 GameMap.Npc n = map.npcs.get(o[1]);
                 boolean boss = n.kind.equals("boss");
