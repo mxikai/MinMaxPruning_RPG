@@ -54,6 +54,7 @@ public final class SaveFile {
         putInt(p, "y", y);
         putInt(p, "dabloons", party.dabloons);
         putInt(p, "bread", party.bread);
+        putInt(p, "expBoostWins", party.expBoostWins);
         p.setProperty("respawn.map", party.respawnMap);
         putInt(p, "respawn.x", party.respawnX);
         putInt(p, "respawn.y", party.respawnY);
@@ -101,6 +102,10 @@ public final class SaveFile {
             PartyData party = new PartyData();
             party.dabloons = nonnegative(p, "dabloons");
             party.bread = nonnegative(p, "bread");
+            // Saves made before EXP Potions have no remaining boost.
+            if (p.containsKey("expBoostWins")) {
+                party.expBoostWins = nonnegative(p, "expBoostWins");
+            }
             party.respawnMap = required(p, "respawn.map");
             party.respawnX = number(p, "respawn.x");
             party.respawnY = number(p, "respawn.y");

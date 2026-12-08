@@ -241,10 +241,15 @@ public class MapScene extends Scene {
             openChest(x, y, map.chests.get(k));
             return;
         }
-        GameMap.Building b = map.buildingAt(x, y);
-        if (b != null && x == b.doorX() && y == b.doorY() && faceY == -1) {
+        GameMap.Building b = entranceAt(x, y);
+        if (b != null) {
             Buildings.enter(this, b);
         }
+    }
+
+    private GameMap.Building entranceAt(int x, int y) {
+        GameMap.Building b = map.buildingAt(x, y);
+        return b != null && faceY == -1 && x == b.doorX() && y == b.doorY() ? b : null;
     }
 
     private void openChest(int x, int y, String contents) {
@@ -374,6 +379,8 @@ public class MapScene extends Scene {
     // Battles
     // ------------------------------------------------------------------
 
+    private enum BattleKind { WILD, BOSS, SPARRING }
+
     private void wildBattle() {
         List<Cat> enemies = new ArrayList<>();
         List<String> pool = new ArrayList<>();
@@ -393,7 +400,7 @@ public class MapScene extends Scene {
         }
         String who = size == 1 ? "A wild " + enemies.get(0).name + " jumps"
                 : size + " cats jump";
-        startBattle(enemies, 3, true, "* " + who + " out of the tall grass!", null);
+        startBattle(enemies, 3, BattleKind.WILD, "* " + who + " out of the tall grass!", null);
     }
 
     private void bossBattle(World.Boss boss) {
@@ -402,7 +409,7 @@ public class MapScene extends Scene {
         for (int i = 0; i < boss.guardNames.size(); i++) {
             enemies.add(World.enemy(boss.guardNames.get(i), boss.guardLevels.get(i)));
         }
-        startBattle(enemies, boss.depth, false,
+        startBattle(enemies, boss.depth, BattleKind.BOSS,
                 "* " + boss.name + " attacks with " + boss.guardNames.size() + " royal guards!",
                 () -> {
                     save.flags.add("boss:" + boss.name);
@@ -411,20 +418,18 @@ public class MapScene extends Scene {
     }
 
     /** Something to run after winning that returns an extra line of text. */
-    public interface WinExtra {
+    private interface WinExtra {
         String run();
     }
 
-    /**
-     * Start a battle with your party as it is now (current HP, your Bread).
-     * Comes back to this map afterwards with EXP, Dabloons and recruits.
-     */
-    public void startBattle(List<Cat> enemies, int depth, boolean canFlee, String text, WinExtra extra) {
-        startBattle(enemies, depth, canFlee, text, extra, false);
+    void startSparring(List<Cat> partners) {
+        startBattle(partners, 3, BattleKind.SPARRING, "* Sparring practice! (No one really gets hurt here.)", null);
     }
 
-    public void startBattle(List<Cat> enemies, int depth, boolean canFlee, String text, WinExtra extra,
-                            boolean sparring) {
+    /** Start a battle with the party's current HP and Bread. */
+    private void startBattle(List<Cat> enemies, int depth, BattleKind kind, String text, WinExtra extra) {
+        boolean sparring = kind == BattleKind.SPARRING;
+        boolean canFlee = kind != BattleKind.BOSS;
         List<Member> party = save.party;
         Cat[] players = new Cat[party.size()];
         int[] hp = new int[party.size() + enemies.size()];
@@ -447,7 +452,7 @@ public class MapScene extends Scene {
         }
         PartyBattleScene battle = new PartyBattleScene(game, rules, rules.start(hp, save.bread),
                 depth, canFlee, text);
-        battle.onWin = () -> afterWin(battle, rules, extra, sparring, hpBefore);
+        battle.onWin = () -> afterWin(battle, rules, extra, kind, hpBefore);
         battle.onFlee = () -> {
             syncHp(battle.state(), sparring, hpBefore);
             game.setScene(this);
@@ -461,7 +466,11 @@ public class MapScene extends Scene {
                 wipeOut();
             }
         };
-        game.setScene(battle);
+        if (kind == BattleKind.WILD) {
+            game.setScene(new WildEncounterScene(game, this, battle));
+        } else {
+            game.setScene(battle);
+        }
     }
 
     /** Copy HP and Bread back from the battle. Sparring never really hurts. */
@@ -474,8 +483,10 @@ public class MapScene extends Scene {
         }
     }
 
-    private void afterWin(PartyBattleScene battle, PartyRules rules, WinExtra extra, boolean sparring,
+    private void afterWin(PartyBattleScene battle, PartyRules rules, WinExtra extra, BattleKind kind,
                           int[] hpBefore) {
+        boolean sparring = kind == BattleKind.SPARRING;
+        boolean boss = kind == BattleKind.BOSS;
         PartyState s = battle.state();
         syncHp(s, sparring, hpBefore);
         List<String> lines = new ArrayList<>();
@@ -483,14 +494,17 @@ public class MapScene extends Scene {
         // EXP and Dabloons (design doc 7.7)
         int totalLevel = 0;
         int foes = 0;
-        boolean boss = false;
         for (int i = rules.numPlayers; i < rules.cats.length; i++) {
             totalLevel += rules.cats[i].level;
             foes++;
-            boss |= rules.cats[i].isBoss();
         }
         int avgLevel = Math.max(1, totalLevel / foes);
         int exp = sparring ? 25 * avgLevel : boss ? 150 * avgLevel : 40 * avgLevel;
+        if (kind == BattleKind.WILD && save.expBoostWins > 0) {
+            exp += exp / 2;
+            save.expBoostWins--;
+            lines.add("* EXP Potion: +50% EXP (" + save.expBoostWins + " boosted wins left).");
+        }
         int cap = World.CITY_MAX_LEVEL[Math.max(1, map.city)];
         for (Member m : save.party) {
             if (m.hp > 0 && !(sparring && m.level >= cap)) {
@@ -603,6 +617,12 @@ public class MapScene extends Scene {
 
     @Override
     public void draw(Graphics2D g) {
+        drawWorld(g);
+        drawHud(g);
+        dialog.draw(g);
+    }
+
+    void drawWorld(Graphics2D g) {
         int playerPx = tx * T + dirX * moved;
         int playerPy = ty * T + dirY * moved;
         int mapW = map.width * T;
@@ -654,9 +674,6 @@ public class MapScene extends Scene {
                 }
             }
         }
-
-        drawHud(g);
-        dialog.draw(g);
     }
 
     /** Overworld characters are your 40px sprites at half size (20px). */
@@ -709,7 +726,15 @@ public class MapScene extends Scene {
         String right = save.dabloons + " Dabloons   Bread x" + save.bread;
         Ui.text(g, right, 316 - Ui.width(g, right, Ui.SMALL), 2, Ui.SMALL, Ui.YELLOW);
         if (!dialog.isOpen()) {
-            Ui.text(g, "Z talk   X party   M map   P title", 4, 230, Ui.SMALL, new Color(255, 255, 255, 150));
+            g.setColor(new Color(0, 0, 0, 170));
+            g.fillRect(0, 228, Game.WIDTH, 12);
+            GameMap.Building entrance = entranceAt(tx + faceX, ty + faceY);
+            String action = entrance == null ? "Z talk" : "Z enter " + entrance.label();
+            Ui.text(g, action + "   X party   M map   P title", 4, 230, Ui.SMALL, Color.WHITE);
+            if (save.expBoostWins > 0) {
+                String boost = "EXP +50% (" + save.expBoostWins + ")";
+                Ui.text(g, boost, 316 - Ui.width(g, boost, Ui.SMALL), 230, Ui.SMALL, Ui.YELLOW);
+            }
         }
     }
 }

@@ -62,20 +62,34 @@ final class Buildings {
 
     private static void shop(MapScene s) {
         PartyData save = s.save();
-        int price = s.map().city <= 3 ? 30 : 45;
+        int breadPrice = city(s) <= 3 ? 30 : 45;
+        int potionPrice = city(s) <= 3 ? 45 : 65;
         s.dialog().say("Shopkeeper: What can I get you? (You have " + save.dabloons + " Dabloons.)")
                 .ask(c -> {
-                    if (c != 0) {
-                        return;
+                    if (c == 0) {
+                        if (save.dabloons < breadPrice) {
+                            s.dialog().say("Shopkeeper: Not enough Dabloons, friend.");
+                            return;
+                        }
+                        save.dabloons -= breadPrice;
+                        save.bread++;
+                        s.dialog().say("* You bought Bread! (Bread: " + save.bread + ")").then(() -> shop(s));
+                    } else if (c == 1) {
+                        if (save.expBoostWins > 0) {
+                            s.dialog().say("Shopkeeper: Your EXP Potion still has " + save.expBoostWins
+                                    + " wild wins left. Come back when it wears off.").then(() -> shop(s));
+                        } else if (save.dabloons < potionPrice) {
+                            s.dialog().say("Shopkeeper: Not enough Dabloons, friend.").then(() -> shop(s));
+                        } else {
+                            save.dabloons -= potionPrice;
+                            save.expBoostWins = PartyData.EXP_POTION_WINS;
+                            s.dialog().say("* Your party drinks the EXP Potion!",
+                                    "* +50% EXP for your next " + PartyData.EXP_POTION_WINS + " wins in the wild.")
+                                    .then(() -> shop(s));
+                        }
                     }
-                    if (save.dabloons < price) {
-                        s.dialog().say("Shopkeeper: Not enough Dabloons, friend.");
-                        return;
-                    }
-                    save.dabloons -= price;
-                    save.bread++;
-                    s.dialog().say("* You bought a Bread! (Bread: " + save.bread + ")").then(() -> shop(s));
-                }, "Bread  " + price + "  (+40% HP in battle)", "Leave");
+                }, "Bread (" + breadPrice + "D)  +40% HP",
+                        "EXP Potion (" + potionPrice + "D)  +50% EXP", "Leave");
     }
 
     // ---- Blacksmith: weapon +1 ... +5 -----------------------------------------------
@@ -178,7 +192,7 @@ final class Buildings {
             String n = names.get(RNG.nextInt(names.size()));
             partners.add(World.enemy(n, lvl));
         }
-        s.startBattle(partners, 3, true, "* Sparring practice! (No one really gets hurt here.)", null, true);
+        s.startSparring(partners);
     }
 
     private static void changeClass(MapScene s) {

@@ -11,6 +11,7 @@ import java.util.Set;
 public final class PartyData {
 
     public static final int PARTY_SIZE = 4;
+    public static final int EXP_POTION_WINS = 3;
 
     /** Up to 4 cats who fight. Index 0 is always you. */
     public final List<Member> party = new ArrayList<>();
@@ -19,6 +20,8 @@ public final class PartyData {
 
     public int dabloons = 100;
     public int bread = 2;
+    /** Wild wins left on the current EXP Potion. Zero means no active boost. */
+    public int expBoostWins;
 
     /** One-time things that happened: "chest:route1:5:7", "boss:Warden Barnacle", ... */
     public final Set<String> flags = new HashSet<>();
