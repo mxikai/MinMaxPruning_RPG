@@ -133,26 +133,26 @@ public class PartyBenchmark {
                 return who + " uses " + r.cats[me].cls.skill + " on " + r.cats[a.target].name
                         + " for " + (before.hp[a.target] - after.hp[a.target])
                         + (after.alive(a.target) ? "" : "  KO!");
-            default:
-                if (r.cats[me].hunts.size() == CatClass.values().length) {
-                    // Larry has a move for every class (and hits all of them twice as hard)
-                    return who + " uses " + larryMove(r.cats[a.target].cls) + " on " + r.cats[a.target].name
-                            + " for " + (before.hp[a.target] - after.hp[a.target])
-                            + (after.alive(a.target) ? "" : "  KO!");
+            case MANA_TAX:
+            case ROYAL_PARRY:
+            case CROWN_CRUSHER:
+            case CURFEW_CURSE:
+                int damage = before.hp[a.target] - after.hp[a.target];
+                String effect = "";
+                if (a.type == Action.Type.ROYAL_PARRY) {
+                    effect = " Larry braces!";
+                } else if (a.type == Action.Type.CROWN_CRUSHER) {
+                    effect = " Armor pierced!";
+                } else if (damage > 0 && after.isLarryHexed(a.target)) {
+                    effect = a.type == Action.Type.MANA_TAX
+                            ? " Spell weakened for one turn!" : " Heal sealed for one turn!";
                 }
+                return who + " uses " + a.type.larryName + " on " + r.cats[a.target].name
+                        + " for " + damage + (after.alive(a.target) ? "." : "  KO!") + effect;
+            default:
                 return who + " attacks " + r.cats[a.target].name + " for "
                         + (before.hp[a.target] - after.hp[a.target])
                         + (after.alive(a.target) ? "" : "  KO!");
-        }
-    }
-
-    /** Larry's four signature moves, one for each class. */
-    public static String larryMove(CatClass target) {
-        switch (target) {
-            case CATALYST: return "Mana Tax";       // drains a spellcaster
-            case SWORDSCAT: return "Royal Parry";   // turns a blade around
-            case TANK: return "Crown Crusher";      // cracks any armor
-            default: return "Curfew Curse";         // shuts down healing
         }
     }
 }

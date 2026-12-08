@@ -18,6 +18,21 @@ public final class PartyState {
     /** Healing items the player has left (Bread). */
     public int items;
 
+    // One bit per cat. Clears after that cat takes its next action.
+    private int larryHexes;
+
+    public boolean isLarryHexed(int cat) {
+        return (larryHexes & (1 << cat)) != 0;
+    }
+
+    void hexByLarry(int cat) {
+        larryHexes |= 1 << cat;
+    }
+
+    void clearLarryHex(int cat) {
+        larryHexes &= ~(1 << cat);
+    }
+
     public PartyState(int[] hp, int items) {
         this.hp = hp.clone();
         this.defending = new boolean[hp.length];
@@ -31,6 +46,7 @@ public final class PartyState {
         taunter = o.taunter.clone();
         turnPos = o.turnPos;
         items = o.items;
+        larryHexes = o.larryHexes;
     }
 
     public PartyState copy() {

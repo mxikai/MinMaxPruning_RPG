@@ -194,7 +194,7 @@ public class PartyBattleScene extends Scene {
 
     private boolean rollDodge(Action a) {
         return a.target >= 0 && rules.cats[a.target].trait == Trait.LUCKY
-                && (a.type == Action.Type.ATTACK || a.type == Action.Type.SKILL)
+                && (a.type == Action.Type.ATTACK || a.type == Action.Type.SKILL || a.type.larryName != null)
                 && isEnemy(a.target) != isEnemy(actor())
                 && rng.nextDouble() < Trait.DODGE_CHANCE;
     }
@@ -208,6 +208,9 @@ public class PartyBattleScene extends Scene {
         bannerTimer = 90;
         if (dodged) {
             msg = "* " + rules.cats[a.target].name + " dodged " + rules.cats[me].name + "'s attack! (Lucky)";
+            if (a.type == Action.Type.ROYAL_PARRY) {
+                msg += " Larry braces!";
+            }
         }
         for (int i = 0; i < rules.cats.length; i++) {
             int diff = state.hp[i] - before.hp[i];
@@ -232,6 +235,9 @@ public class PartyBattleScene extends Scene {
     /** Short name of a move for the top banner. */
     private String actionName(int me, Action a) {
         Cat c = rules.cats[me];
+        if (a.type.larryName != null) {
+            return c.name + ": " + a.type.larryName;
+        }
         switch (a.type) {
             case SKILL: return c.name + ": " + c.cls.skill;
             case DEFEND: return c.name + ": Defend";
@@ -294,6 +300,10 @@ public class PartyBattleScene extends Scene {
         Cat c = rules.cats[me];
         if (button == 1) {                                  // ACT
             if (subSelected == 0) {
+                if (c.cls == CatClass.HEALER && state.isLarryHexed(me)) {
+                    show("* Curfew Curse has sealed Heal for this turn.", this::toMenu);
+                    return;
+                }
                 if (c.cls == CatClass.TANK) {
                     if (state.taunter[PartyRules.PLAYER] == me) {
                         show("* " + c.name + " is already taunting.", this::toMenu);

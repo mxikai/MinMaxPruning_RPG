@@ -112,8 +112,10 @@ public final class PartyRules {
         List<Integer> foes = targetsFor(s, 1 - mySide);
         List<Integer> hurtAllies = hurtAllies(s, mySide);
 
+        boolean larry = mySide == ENEMY && c.isBoss() && "Larry".equals(c.name);
         for (int t : foes) {
-            out.add(new Action(Action.Type.ATTACK, t));
+            Action.Type type = larry ? Action.Type.larryMoveFor(cats[t].cls) : Action.Type.ATTACK;
+            out.add(new Action(type, t));
         }
         switch (c.cls) {
             case CATALYST:
@@ -129,7 +131,7 @@ public final class PartyRules {
                 break;
             case HEALER:
                 for (int t : hurtAllies) {
-                    if (t != me) { // healers can't heal themselves (no endless self-healing)
+                    if (t != me && !s.isLarryHexed(me)) {
                         out.add(new Action(Action.Type.SKILL, t));
                     }
                 }
@@ -197,6 +199,7 @@ public final class PartyRules {
         Cat c = cats[me];
         int mySide = side(me);
 
+        n.clearLarryHex(me);
         // last turn's Defend and Taunt wear off when this cat acts again
         n.defending[me] = false;
         if (n.taunter[mySide] == me) {
@@ -207,9 +210,24 @@ public final class PartyRules {
             case ATTACK:
                 hit(n, me, a.target, c.atk * c.trait.attack, false, roll, dodged, expected);
                 break;
+            case MANA_TAX:
+            case CURFEW_CURSE:
+                hit(n, me, a.target, c.atk * c.trait.attack, false, roll, dodged, expected);
+                if (n.alive(a.target) && n.hp[a.target] < s.hp[a.target]) {
+                    n.hexByLarry(a.target);
+                }
+                break;
+            case ROYAL_PARRY:
+                hit(n, me, a.target, c.atk * 0.75 * c.trait.attack, false, roll, dodged, expected);
+                n.defending[me] = true;
+                break;
+            case CROWN_CRUSHER:
+                hit(n, me, a.target, c.atk * 0.70 * c.trait.attack, true, roll, dodged, expected);
+                break;
             case SKILL:
                 if (c.cls == CatClass.CATALYST) {          // Spell: ignores defense
-                    hit(n, me, a.target, c.atk * 1.2 * c.trait.skill, true, roll, dodged, expected);
+                    double mult = s.isLarryHexed(me) ? 0.6 : 1.2;
+                    hit(n, me, a.target, c.atk * mult * c.trait.skill, true, roll, dodged, expected);
                 } else if (c.cls == CatClass.SWORDSCAT) {  // Backstab: big vs. wounded
                     double mult = s.hp[a.target] * 2 < cats[a.target].maxHp ? 2.0 : 0.9;
                     hit(n, me, a.target, c.atk * mult * c.trait.skill, false, roll, dodged, expected);
@@ -252,6 +270,7 @@ public final class PartyRules {
     public PartyState spare(PartyState s, int target) {
         PartyState n = s.copy();
         int me = actor(s);
+        n.clearLarryHex(me);
         n.defending[me] = false;
         if (n.taunter[side(me)] == me) {
             n.taunter[side(me)] = -1;
