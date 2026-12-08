@@ -38,7 +38,10 @@ public class NameScene extends Scene {
 
     @Override
     public void draw(Graphics2D g) {
-        Art.person(g, Art.HERO, 136, 30, 3, 0);
+        if (!rpg.ui.Sprites.draw(g, "Player", 160, 84, 2, false)) {
+            Art.cat(g, "Player", rpg.party.CatClass.CATALYST, 160, 84, 3);
+        }
+        
         Ui.centered(g, "Hello traveler! What is your name?", 160, 100, Ui.FONT, Color.WHITE);
 
         String shown = name.toString() + ((ticks / 20) % 2 == 0 ? "_" : " ");

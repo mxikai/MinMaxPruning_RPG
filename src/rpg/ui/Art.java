@@ -270,7 +270,7 @@ public final class Art {
         int h = CAT.length * scale;
         sprite(g, CAT, colors, cx - w / 2, bottom - h, scale);
     }
-    
+
         // ------------------------------------------------------------------
     // Larry, the final boss
     // ------------------------------------------------------------------
@@ -289,6 +289,11 @@ public final class Art {
      */
     public static void larry(Graphics2D g, int cx, int cy, int t, boolean angry) {
         int y = cy + (int) Math.round(Math.sin(t * 0.05) * 2);
+
+        // your Larry sprite, if it's in assets/sprites (3x size)
+        if (Sprites.draw(g, "Larry", cx, y + 66, 3, false)) {
+            return;
+        }
 
         // outline pass, then fur pass
         for (int dx = -1; dx <= 1; dx++) {

@@ -30,7 +30,7 @@ public class TitleScene extends Scene {
                 game.setScene(new NameScene(game));
             } else if (selected == 1) {
                 game.setScene(new PartyBattleScene(game, PartyBenchmark.portOfPurrBossFight(), 2, 6, false,
-                        "* The Port Warden blocks the docks with three guards!"));
+                        "* Warden Barnacle blocks the docks with three royal guards!"));
             } else if (selected == 2) {
                 game.setScene(new AiLabScene(game));
             } else {

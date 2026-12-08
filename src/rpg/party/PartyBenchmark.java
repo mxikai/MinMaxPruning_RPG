@@ -23,11 +23,11 @@ public class PartyBenchmark {
             new Cat("Pop Cat", CatClass.HEALER, Trait.GUARDED, 5, 0),
         };
         Cat[] enemies = {
-            new Cat("Port Warden", CatClass.SWORDSCAT, Trait.NONE, 6, 0,
+            new Cat("Warden Barnacle", CatClass.SWORDSCAT, Trait.NONE, 6, 0,
                     EnumSet.of(CatClass.TANK), 2.0),   // hunts Tanks
-            new Cat("Guard", CatClass.SWORDSCAT, Trait.NONE, 4, 0),
-            new Cat("Guard", CatClass.CATALYST, Trait.NONE, 4, 0),
-            new Cat("Medic", CatClass.HEALER, Trait.NONE, 4, 0),
+            new Cat("Royal Blade", CatClass.SWORDSCAT, Trait.NONE, 4, 0),
+            new Cat("Royal Mage", CatClass.CATALYST, Trait.NONE, 4, 0),
+            new Cat("Royal Medic", CatClass.HEALER, Trait.NONE, 4, 0),
         };
         return new PartyRules(party, enemies);
     }

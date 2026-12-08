@@ -19,6 +19,7 @@ import rpg.party.PartyRules;
 import rpg.party.PartyState;
 import rpg.party.Trait;
 import rpg.ui.Art;
+import rpg.ui.Sprites;
 import rpg.ui.Typewriter;
 import rpg.ui.Ui;
 
@@ -65,8 +66,8 @@ public class PartyBattleScene extends Scene {
     private int targetSel;
 
     // timing bar
-    private static final int BAR_X = 28;
-    private static final int BAR_W = 264;
+    private static final int BAR_X = 14;
+    private static final int BAR_W = 184;
     private double barPos;
 
     // effects
@@ -74,6 +75,10 @@ public class PartyBattleScene extends Scene {
     private final String[] popup;
     private final Color[] popupColor;
     private final int[] popTimer;
+
+    // the action name shown on the top strip (like old Final Fantasy)
+    private String banner = "";
+    private int bannerTimer;
 
     // AI stats for the on-screen line
     private boolean showAiLine;
@@ -190,6 +195,8 @@ public class PartyBattleScene extends Scene {
         PartyState before = state;
         state = rules.apply(state, a, roll, dodged);
         String msg = "* " + PartyBenchmark.describe(rules, before, state, me, a);
+        banner = actionName(me, a);
+        bannerTimer = 90;
         if (dodged) {
             msg = "* " + rules.cats[a.target].name + " dodged " + rules.cats[me].name + "'s attack! (Lucky)";
         }
@@ -206,6 +213,17 @@ public class PartyBattleScene extends Scene {
             pop(a.target, "MISS", Ui.GREY);
         }
         show(msg, this::nextTurn);
+    }
+
+    /** Short name of a move for the top banner. */
+    private String actionName(int me, Action a) {
+        Cat c = rules.cats[me];
+        switch (a.type) {
+            case SKILL: return c.name + ": " + c.cls.skill;
+            case DEFEND: return c.name + ": Defend";
+            case ITEM: return c.name + ": Bread";
+            default: return c.name + ": Attack";
+        }
     }
 
     private void pop(int i, String text, Color color) {
@@ -453,111 +471,189 @@ public class PartyBattleScene extends Scene {
                 popTimer[i]--;
             }
         }
+        if (bannerTimer > 0) {
+            bannerTimer--;
+        }
     }
 
     // ------------------------------------------------------------------
     // Drawing
+    //
+    //   y   0-30   backdrop strip + the name of the last move
+    //   y  32-134  battlefield: enemies on the LEFT, your party on the RIGHT
+    //   y 136-198  box: messages/menus (left) + party HP list (right)
+    //   y 202-222  FIGHT / ACT / ITEM / MERCY
+    //   y 226-236  AI line: alpha-beta vs minimax node counts
     // ------------------------------------------------------------------
 
     @Override
     public void draw(Graphics2D g) {
+        drawBackdrop(g);
         drawEnemies(g);
+        drawParty(g);
 
-        Ui.box(g, 16, 112, 288, 64);
+        // the bottom box: left = text/menus, right = party HP list
+        Ui.box(g, 6, 136, 308, 62);
+        g.setColor(Color.WHITE);
+        g.fillRect(204, 138, 2, 58);
         if (phase == Phase.TEXT || phase == Phase.MENU) {
-            Ui.typed(g, tw, 26, 119, 268, Color.WHITE);
-            if (showAiLine && phase == Phase.TEXT) {
-                drawAiLine(g);
-            }
+            Ui.typed(g, tw, 14, 142, 184, Color.WHITE);
         } else if (phase == Phase.SUBMENU) {
-            Ui.options(g, subOptions, subSelected, 26, 121);
+            Ui.options(g, subOptions, subSelected, 12, 143);
         } else if (phase == Phase.TARGET) {
             int t = targets.get(targetSel);
             Cat c = rules.cats[t];
-            Ui.text(g, "* Choose a target   (arrows, Z = ok, X = back)", 26, 119, Ui.SMALL, Ui.GREY);
-            Ui.text(g, c.name + "  -  " + c.cls.label + "   HP " + state.hp[t] + "/" + c.maxHp, 26, 134, Ui.FONT, Ui.YELLOW);
+            Ui.text(g, "* Choose a target  (Z ok, X back)", 14, 142, Ui.SMALL, Ui.GREY);
+            Ui.text(g, c.name, 14, 156, Ui.FONT, Ui.YELLOW);
+            Ui.text(g, c.cls.label + "   HP " + state.hp[t] + "/" + c.maxHp, 14, 170, Ui.SMALL, Color.WHITE);
         } else if (phase == Phase.FIGHT_BAR) {
             drawFightBar(g);
         }
-
-        drawParty(g);
+        drawPartyList(g);
         drawButtons(g);
+        if (lastAlphaBeta != null) {
+            drawAiLine(g);
+        }
     }
 
-    /** Where enemy number k (0-based among enemies) stands. */
-    private int enemyX(int i) {
-        int m = rules.cats.length - rules.numPlayers;
+    /** A stone wall strip along the top, like an old-school battle backdrop. */
+    private void drawBackdrop(Graphics2D g) {
+        g.setColor(new Color(40, 40, 48));
+        g.fillRect(0, 0, 320, 30);
+        for (int x = 0; x < 320; x += 16) {
+            g.setColor(new Color(110, 110, 120));
+            g.fillRect(x + 2, 2, 12, 24);
+            g.setColor(new Color(150, 150, 160));
+            g.fillRect(x + 3, 3, 4, 22);
+            g.setColor(new Color(70, 70, 80));
+            for (int y = 6; y < 26; y += 5) {
+                g.fillRect(x + 4 + (y % 3), y, 6, 1);
+            }
+            g.setColor(new Color(180, 180, 190));
+            g.fillRect(x + 1, 25, 14, 3);
+        }
+        g.setColor(new Color(20, 20, 26));
+        g.fillRect(0, 28, 320, 2);
+        if (bannerTimer > 0 && !banner.isEmpty()) {
+            int w = Ui.width(g, banner, Ui.FONT) + 16;
+            Ui.box(g, 160 - w / 2, 6, w, 18);
+            Ui.centered(g, banner, 160, 10, Ui.FONT, Color.WHITE);
+        }
+    }
+
+    /** Where enemy i stands: {centre x, feet y, size}. Bosses are double size. */
+    private int[] enemySpot(int i) {
         int k = i - rules.numPlayers;
-        return (int) Math.round(160 + (k - (m - 1) / 2.0) * 74);
+        int bossIndex = -1;
+        for (int j = rules.numPlayers; j < rules.cats.length; j++) {
+            if (rules.cats[j].isBoss()) {
+                bossIndex = j;
+                break;
+            }
+        }
+        if (bossIndex < 0) {
+            int[][] grid = {{50, 88}, {110, 88}, {70, 132}, {130, 132}};
+            return new int[] {grid[k][0], grid[k][1], 1};
+        }
+        if (i == bossIndex) {
+            return new int[] {62, 132, 2};
+        }
+        int[][] side = {{134, 72}, {156, 102}, {134, 132}};
+        int n = i < bossIndex ? k : k - 1;
+        return new int[] {side[n][0], side[n][1], 1};
+    }
+
+    /** Where your cat i stands: a diagonal line on the right, facing left. */
+    private int[] partySpot(int i) {
+        int x = 226 + i * 20;
+        boolean active = i == actor() && phase != Phase.TEXT;
+        return new int[] {active ? x - 14 : x, 66 + i * 22};
+    }
+
+    /** Draw a cat with your sprite, or a placeholder if there isn't one yet. */
+    private void drawCat(Graphics2D g, Cat c, int cx, int bottom, int size, boolean faceLeft) {
+        if (!Sprites.draw(g, c.name, cx, bottom, size, faceLeft)) {
+            Art.cat(g, c.name, c.cls, cx, bottom, size * 2);
+        }
     }
 
     private void drawEnemies(Graphics2D g) {
         int me = actor();
         for (int i = rules.numPlayers; i < rules.cats.length; i++) {
             Cat c = rules.cats[i];
-            int x = enemyX(i);
-            if (state.alive(i)) {
-                int shake = hitTimer[i] > 0 && hitTimer[i] % 4 < 2 ? 2 : 0;
-                int scale = c.isBoss() ? 3 : 2;
-                int bob = (int) Math.round(Math.sin((ticks + i * 20) * 0.06) * 1.5);
-                Art.cat(g, c.name, c.cls, x + shake, 88 + bob, scale);
-                if (state.defending[i]) {
-                    Ui.text(g, "GUARD", x + 14, 40, Ui.SMALL, new Color(80, 150, 255));
-                }
-                if (state.taunter[PartyRules.ENEMY] == i) {
-                    Ui.text(g, "TAUNT", x + 14, 48, Ui.SMALL, Ui.ORANGE);
-                }
-            } else {
-                Ui.centered(g, "KO", x, 70, Ui.FONT, Ui.GREY);
+            int[] p = enemySpot(i);
+            int cx = p[0];
+            int bottom = p[1];
+            int size = p[2];
+            int top = bottom - 36 * size;
+            if (!state.alive(i)) {
+                continue;
             }
-            Color nameColor = (i == me && phase == Phase.TEXT && showAiLine) ? Ui.YELLOW : Color.WHITE;
-            Ui.centered(g, c.name, x, 91, Ui.SMALL, state.alive(i) ? nameColor : Ui.GREY);
-            Ui.bar(g, x - 25, 101, 50, 4, state.hp[i], c.maxHp, Ui.GREEN, Ui.DARK);
+            int shake = hitTimer[i] > 0 && hitTimer[i] % 4 < 2 ? 2 : 0;
+            int bob = (int) Math.round(Math.sin((ticks + i * 20) * 0.06) * 1.2);
+            drawCat(g, c, cx + shake, bottom + bob, size, false);
+            Ui.bar(g, cx - 14, bottom + 1, 28, 2, state.hp[i], c.maxHp, Ui.GREEN, Ui.DARK);
+            if (state.defending[i]) {
+                Ui.text(g, "GUARD", cx - 12, top - 6, Ui.SMALL, new Color(80, 150, 255));
+            } else if (state.taunter[PartyRules.ENEMY] == i) {
+                Ui.text(g, "TAUNT", cx - 12, top - 6, Ui.SMALL, Ui.ORANGE);
+            }
+            if (i == me && phase == Phase.TEXT && bannerTimer > 0) {
+                Ui.heart(g, cx - 3, top - 8); // who is acting
+            }
             if (phase == Phase.TARGET && targets.get(targetSel) == i) {
-                Ui.heart(g, x - 3, 88 - 15 * (c.isBoss() ? 3 : 2) - 10 + (ticks / 10) % 2);
+                Ui.heart(g, cx - 20 * size - 6 + (ticks / 10) % 2, bottom - 20 * size);
             }
             if (popTimer[i] > 0) {
-                Ui.centered(g, popup[i], x, 30 - (50 - popTimer[i]) / 3, Ui.FONT, popupColor[i]);
+                Ui.centered(g, popup[i], cx, top - (50 - popTimer[i]) / 3, Ui.FONT, popupColor[i]);
             }
         }
     }
 
     private void drawParty(Graphics2D g) {
-        int me = actor();
         for (int i = 0; i < rules.numPlayers; i++) {
             Cat c = rules.cats[i];
-            int x = 8 + i * 77;
-            int y = 180;
-            boolean active = i == me && phase != Phase.TEXT;
-            boolean targeted = phase == Phase.TARGET && targets.get(targetSel) == i;
-            g.setColor(Color.BLACK);
-            g.fillRect(x, y, 73, 28);
-            g.setColor(targeted ? Ui.RED : active ? Ui.YELLOW : Ui.GREY);
-            g.drawRect(x, y, 72, 27);
-            int shake = hitTimer[i] > 0 && hitTimer[i] % 4 < 2 ? 1 : 0;
-            Color text = state.alive(i) ? Color.WHITE : Ui.GREY;
-            // name in its class colour (yellow while it's this cat's turn)
-            Color nameColor = !state.alive(i) ? Ui.GREY : active ? Ui.YELLOW : Art.classColor(c.cls);
-            Ui.text(g, c.name, x + 4 + shake, y + 2, Ui.SMALL, nameColor);
-            String hp = state.alive(i) ? state.hp[i] + "/" + c.maxHp : "KO";
-            Ui.text(g, hp, x + 4, y + 10, Ui.SMALL, text);
-            if (state.defending[i]) {
-                Ui.text(g, "GUARD", x + 69 - Ui.width(g, "GUARD", Ui.SMALL), y + 10, Ui.SMALL, new Color(80, 150, 255));
-            } else if (state.taunter[PartyRules.PLAYER] == i) {
-                Ui.text(g, "TAUNT", x + 69 - Ui.width(g, "TAUNT", Ui.SMALL), y + 10, Ui.SMALL, Ui.ORANGE);
+            int[] p = partySpot(i);
+            int shake = hitTimer[i] > 0 && hitTimer[i] % 4 < 2 ? 2 : 0;
+            if (state.alive(i)) {
+                drawCat(g, c, p[0] + shake, p[1], 1, true);
+            } else {
+                Ui.text(g, "KO", p[0] - 5, p[1] - 12, Ui.SMALL, Ui.GREY);
             }
-            Ui.bar(g, x + 4, y + 21, 64, 3, state.hp[i], c.maxHp, Ui.YELLOW, Ui.RED);
-            if (targeted) {
-                Ui.heart(g, x + 33, y - 8 + (ticks / 10) % 2);
+            if (state.defending[i]) {
+                Ui.text(g, "GUARD", p[0] + 12, p[1] - 30, Ui.SMALL, new Color(80, 150, 255));
+            } else if (state.taunter[PartyRules.PLAYER] == i) {
+                Ui.text(g, "TAUNT", p[0] + 12, p[1] - 30, Ui.SMALL, Ui.ORANGE);
+            }
+            if (phase == Phase.TARGET && targets.get(targetSel) == i) {
+                Ui.heart(g, p[0] - 26 + (ticks / 10) % 2, p[1] - 22);
             }
             if (popTimer[i] > 0) {
-                Ui.centered(g, popup[i], x + 36, y - 12 - (50 - popTimer[i]) / 4, Ui.FONT, popupColor[i]);
+                Ui.centered(g, popup[i], p[0] - 24, p[1] - 30 - (50 - popTimer[i]) / 4, Ui.FONT, popupColor[i]);
             }
         }
     }
 
+    /** Right side of the box: each cat's name and HP, like old JRPGs. */
+    private void drawPartyList(Graphics2D g) {
+        int me = actor();
+        for (int i = 0; i < rules.numPlayers; i++) {
+            Cat c = rules.cats[i];
+            int y = 140 + i * 14;
+            boolean active = i == me && phase != Phase.TEXT;
+            Color nameColor = !state.alive(i) ? Ui.GREY : active ? Ui.YELLOW : Art.classColor(c.cls);
+            if (active) {
+                Ui.heart(g, 210, y + 2);
+            }
+            Ui.text(g, c.name, 219, y, Ui.SMALL, nameColor);
+            String hp = state.alive(i) ? state.hp[i] + "/" + c.maxHp : "KO";
+            Ui.text(g, hp, 309 - Ui.width(g, hp, Ui.SMALL), y, Ui.SMALL, state.alive(i) ? Color.WHITE : Ui.GREY);
+            Ui.bar(g, 219, y + 9, 90, 2, state.hp[i], c.maxHp, Ui.YELLOW, Ui.RED);
+        }
+    }
+
     private void drawButtons(Graphics2D g) {
-        int y = 213;
+        int y = 202;
         boolean myTurn = phase == Phase.MENU || phase == Phase.SUBMENU || phase == Phase.TARGET
                 || phase == Phase.FIGHT_BAR;
         for (int i = 0; i < 4; i++) {
@@ -565,18 +661,18 @@ public class PartyBattleScene extends Scene {
             boolean sel = myTurn && i == button;
             Color c = sel ? Ui.YELLOW : Ui.ORANGE;
             g.setColor(c);
-            g.drawRect(x, y, 68, 22);
-            g.drawRect(x + 1, y + 1, 66, 20);
+            g.drawRect(x, y, 68, 20);
+            g.drawRect(x + 1, y + 1, 66, 18);
             if (sel) {
-                Ui.heart(g, x + 6, y + 8);
+                Ui.heart(g, x + 6, y + 7);
             }
-            Ui.text(g, BUTTONS[i], x + 18, y + 6, Ui.FONT, c);
+            Ui.text(g, BUTTONS[i], x + 18, y + 5, Ui.FONT, c);
         }
     }
 
     private void drawFightBar(Graphics2D g) {
-        int y = 120;
-        int h = 40;
+        int y = 142;
+        int h = 34;
         for (int i = 0; i < BAR_W; i++) {
             double d = Math.abs(i - BAR_W / 2.0) / (BAR_W / 2.0);
             g.setColor(new Color((int) (60 + 195 * d), (int) (220 - 160 * d), 40));
@@ -587,23 +683,23 @@ public class PartyBattleScene extends Scene {
         g.fillRect(BAR_X + BAR_W / 2 - 1, y, 2, h);
         int cx = BAR_X + (int) barPos;
         g.setColor(Color.BLACK);
-        g.fillRect(cx - 3, y - 4, 7, h + 8);
+        g.fillRect(cx - 3, y - 3, 7, h + 6);
         g.setColor(Color.WHITE);
-        g.fillRect(cx - 2, y - 3, 5, h + 6);
-        Ui.centered(g, "Press Z when the bar is in the middle!", 160, 165, Ui.SMALL, Ui.YELLOW);
+        g.fillRect(cx - 2, y - 2, 5, h + 4);
+        Ui.centered(g, "Press Z in the middle!", BAR_X + BAR_W / 2, 183, Ui.SMALL, Ui.YELLOW);
     }
 
-    /** The bottom line of the battle box after an enemy moves. */
+    /** Under the buttons: what the enemy AI just searched. */
     private void drawAiLine(Graphics2D g) {
         PartyResult ab = lastAlphaBeta;
         PartyResult mm = lastMinimax;
-        String line = String.format("AI depth %d  |  alpha-beta: %,d nodes", ab.depth, ab.nodes);
+        String line = String.format("Enemy AI (depth %d):  alpha-beta %,d nodes", ab.depth, ab.nodes);
         if (mm == null) {
-            line += "  |  minimax: counting...";
+            line += "  |  minimax counting...";
         } else {
-            line += String.format("  |  minimax: %,d  (%.0f%% saved)",
+            line += String.format("  |  minimax %,d  (%.0f%% saved)",
                     mm.nodes, 100.0 * (mm.nodes - ab.nodes) / mm.nodes);
         }
-        Ui.text(g, line, 26, 165, Ui.SMALL, new Color(150, 200, 255));
+        Ui.centered(g, line, 160, 227, Ui.SMALL, new Color(150, 200, 255));
     }
 }
