@@ -5,12 +5,13 @@ import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 
 import rpg.Game;
+import rpg.party.PartyBenchmark;
 import rpg.ui.Art;
 import rpg.ui.Ui;
 
 public class TitleScene extends Scene {
 
-    private static final String[] OPTIONS = {"Start", "AI Lab", "Quit"};
+    private static final String[] OPTIONS = {"Start", "Test Battle", "AI Lab", "Quit"};
     private int selected;
 
     public TitleScene(Game game) {
@@ -28,6 +29,9 @@ public class TitleScene extends Scene {
                 data.reset();
                 game.setScene(new NameScene(game));
             } else if (selected == 1) {
+                game.setScene(new PartyBattleScene(game, PartyBenchmark.portOfPurrBossFight(), 2, 6, false,
+                        "* The Port Warden blocks the docks with three guards!"));
+            } else if (selected == 2) {
                 game.setScene(new AiLabScene(game));
             } else {
                 System.exit(0);
@@ -40,7 +44,7 @@ public class TitleScene extends Scene {
         // twinkling stars
         for (int i = 0; i < 40; i++) {
             int x = (i * 73 + 11) % 320;
-            int y = (i * 41 + 7) % 140;
+            int y = 174 + i * 12;
             boolean on = ((ticks / 15) + i) % 5 != 0;
             g.setColor(on ? Color.WHITE : Ui.GREY);
             g.fillRect(x, y, 1, 1);

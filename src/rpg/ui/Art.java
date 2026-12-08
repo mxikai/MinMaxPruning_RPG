@@ -214,6 +214,64 @@ public final class Art {
     }
 
         // ------------------------------------------------------------------
+    // Placeholder cats for party battles (swap for your own PNGs later)
+    // ------------------------------------------------------------------
+
+    /**
+     * A 16x16 standing cat. Letters:
+     *  k outline, f fur, e eyes, n nose, c clothes (class colour), y trim
+     */
+    private static final String[] CAT = {
+        "...k........k...",
+        "..kfk......kfk..",
+        "..kffk....kffk..",
+        "..kfffkkkkfffk..",
+        ".kffffffffffffk.",
+        ".kffeffffffeffk.",
+        ".kfffffnnfffffk.",
+        "..kffffffffffk..",
+        "...kcccccccck...",
+        "..kccccyycccck..",
+        "kffkcccccccckffk",
+        "...kcccccccck...",
+        "...kccckkccck...",
+        "...kfffkkfffk...",
+        "...kkkk..kkkk...",
+    };
+
+    private static final Color[] FURS = {
+        new Color(230, 150, 70), new Color(150, 150, 160), new Color(240, 220, 180),
+        new Color(140, 90, 60), new Color(235, 235, 235), new Color(60, 55, 70),
+    };
+
+    /** Clothes colour per class: Catalyst, Swordscat, Tank, Healer. */
+    public static Color classColor(rpg.party.CatClass cls) {
+        switch (cls) {
+            case CATALYST: return new Color(130, 80, 200);
+            case SWORDSCAT: return new Color(200, 60, 50);
+            case TANK: return new Color(110, 125, 150);
+            default: return new Color(240, 170, 200);
+        }
+    }
+
+    /**
+     * Draw a placeholder cat. (cx, bottom) = centre of its feet.
+     * Fur colour comes from the name, so each cat always looks the same.
+     */
+    public static void cat(Graphics2D g, String name, rpg.party.CatClass cls, int cx, int bottom, int scale) {
+        Map<Character, Color> colors = new HashMap<>();
+        colors.put('k', new Color(225, 225, 235)); // light outline: shows up on black
+        colors.put('f', FURS[Math.abs(name.hashCode()) % FURS.length]);
+        colors.put('e', new Color(30, 30, 40));
+        colors.put('n', new Color(240, 130, 150));
+        colors.put('c', classColor(cls));
+        colors.put('y', Ui.YELLOW);
+        int w = 16 * scale;
+        int h = CAT.length * scale;
+        sprite(g, CAT, colors, cx - w / 2, bottom - h, scale);
+    }
+    
+        // ------------------------------------------------------------------
     // Larry, the final boss
     // ------------------------------------------------------------------
 
@@ -311,7 +369,7 @@ public final class Art {
         g.fillRect(cx - 10, y + 12, 20, 16);
         g.fillOval(cx - 26, y + 22, 52, 50);
     }
-    
+
     // ------------------------------------------------------------------
     // Scenery
     // ------------------------------------------------------------------

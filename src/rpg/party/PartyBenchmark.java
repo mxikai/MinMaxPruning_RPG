@@ -107,7 +107,7 @@ public class PartyBenchmark {
         return legal.get(0); // attacks come first, weakest target first
     }
 
-    static String describe(PartyRules r, PartyState before, PartyState after, int me, Action a) {
+    public static String describe(PartyRules r, PartyState before, PartyState after, int me, Action a) {
         String who = r.cats[me].name;
         switch (a.type) {
             case DEFEND:

@@ -219,6 +219,25 @@ public final class PartyRules {
         return n;
     }
 
+        /**
+     * MERCY: the current cat spares enemy `target`, which leaves the battle.
+     * (The scene only allows this when the target is at 25% HP or less.)
+     */
+    public PartyState spare(PartyState s, int target) {
+        PartyState n = s.copy();
+        int me = actor(s);
+        n.defending[me] = false;
+        if (n.taunter[side(me)] == me) {
+            n.taunter[side(me)] = -1;
+        }
+        n.hp[target] = 0;
+        if (n.taunter[side(target)] == target) {
+            n.taunter[side(target)] = -1;
+        }
+        advanceTurn(n);
+        return n;
+    }
+    
     /** Damage from attacker `a` to target `t`. */
     public int damage(PartyState s, int a, int t, double power, boolean ignoreDef, double roll,
                       boolean dodged, boolean expected) {
