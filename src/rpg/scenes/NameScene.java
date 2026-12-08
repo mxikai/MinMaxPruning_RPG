@@ -22,7 +22,9 @@ public class NameScene extends Scene {
     public void keyPressed(KeyEvent e) {
         int k = e.getKeyCode();
         char c = e.getKeyChar();
-        if (k == KeyEvent.VK_ENTER) {
+        if (k == KeyEvent.VK_ESCAPE) {
+            game.setScene(new TitleScene(game));
+        } else if (k == KeyEvent.VK_ENTER) {
             if (name.length() > 0) {
                 data.name = name.toString();
                 game.setScene(new ClassPickScene(game, name.toString()));

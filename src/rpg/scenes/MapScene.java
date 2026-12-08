@@ -4,6 +4,7 @@ import java.awt.Color;
 import java.awt.Graphics2D;
 import java.awt.event.KeyEvent;
 import java.awt.image.BufferedImage;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -21,13 +22,14 @@ import rpg.world.GameMap;
 import rpg.world.MapRenderer;
 import rpg.world.Member;
 import rpg.world.PartyData;
+import rpg.world.SaveFile;
 import rpg.world.World;
 
 /**
  * Walking around a town or route: tiles, exits, tall grass, NPCs, chests,
  * signs and buildings. Battles start from here and come back here.
  *
- *   Arrows/WASD = walk    Z = talk / open / enter    X = party menu    M = world map
+ *   Arrows/WASD = walk    Z = talk / open / enter    X = party menu    M = world map    P = title
  */
 public class MapScene extends Scene {
 
@@ -189,6 +191,8 @@ public class MapScene extends Scene {
             game.setScene(new PartyMenuScene(game, this));
         } else if (e.getKeyCode() == KeyEvent.VK_M) {
             game.setScene(new WorldMapScene(game, this, map.name));
+        } else if (e.getKeyCode() == KeyEvent.VK_P) {
+            game.setScene(new TitleScene(game, this));
         }
     }
 
@@ -283,7 +287,7 @@ public class MapScene extends Scene {
             }
             dialog.say(lines).ask(c -> {
                 if (c == 0) {
-                    game.setScene(new CreditsScene(game));
+                    game.setScene(new CreditsScene(game, this));
                 }
             }, "The End", "Keep walking");
             return;
@@ -570,6 +574,10 @@ public class MapScene extends Scene {
         return dialog;
     }
 
+    void writeCheckpoint() throws IOException {
+        SaveFile.write(save, map.id, tx, ty);
+    }
+
     public PartyData save() {
         return save;
     }
@@ -701,7 +709,7 @@ public class MapScene extends Scene {
         String right = save.dabloons + " Dabloons   Bread x" + save.bread;
         Ui.text(g, right, 316 - Ui.width(g, right, Ui.SMALL), 2, Ui.SMALL, Ui.YELLOW);
         if (!dialog.isOpen()) {
-            Ui.text(g, "Z talk   X party   M map", 4, 230, Ui.SMALL, new Color(255, 255, 255, 150));
+            Ui.text(g, "Z talk   X party   M map   P title", 4, 230, Ui.SMALL, new Color(255, 255, 255, 150));
         }
     }
 }

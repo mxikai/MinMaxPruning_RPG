@@ -17,9 +17,11 @@ public class CreditsScene extends Scene {
 
     private final List<String> lines = new ArrayList<>();
     private final List<Member> cats;
+    private final MapScene map;
 
-    public CreditsScene(Game game) {
+    public CreditsScene(Game game, MapScene map) {
         super(game);
+        this.map = map;
         PartyData save = game.save;
         cats = save.all();
         int recruits = cats.size() - 1; // everyone but you
@@ -47,7 +49,7 @@ public class CreditsScene extends Scene {
     @Override
     public void keyPressed(KeyEvent e) {
         if (isConfirm(e) && ticks > 120 && scroll() >= maxScroll()) {
-            game.setScene(new TitleScene(game));
+            game.setScene(new TitleScene(game, map));
         } else if (isConfirm(e)) {
             ticks += 120; // skip ahead
         }
