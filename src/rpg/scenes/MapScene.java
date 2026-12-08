@@ -467,8 +467,13 @@ public class MapScene extends Scene {
         battle.onLose = () -> {
             if (sparring) {
                 syncHp(battle.state(), true, hpBefore);
+                int avgLevel = (int) enemies.stream().mapToInt(foe -> foe.level).average().orElse(1);
+                int exp = sparringExp(avgLevel) / 2;
+                List<String> lines = new ArrayList<>();
+                lines.add("* You lost the match but earned " + exp + " practice EXP per eligible cat.");
+                awardBattleExp(exp, true, lines);
                 game.setScene(this);
-                dialog.say("* You lost the sparring match. Practice makes purr-fect!");
+                dialog.say(lines.toArray(new String[0]));
             } else {
                 wipeOut();
             }
@@ -506,29 +511,15 @@ public class MapScene extends Scene {
             foes++;
         }
         int avgLevel = Math.max(1, totalLevel / foes);
-        int exp = sparring ? 25 * avgLevel : boss ? 150 * avgLevel : 40 * avgLevel;
+        int exp = sparring ? sparringExp(avgLevel) : boss ? 150 * avgLevel : 40 * avgLevel;
         if (kind == BattleKind.WILD && save.expBoostWins > 0) {
             exp += exp / 2;
             save.expBoostWins--;
             lines.add("* EXP Potion: +50% EXP (" + save.expBoostWins + " boosted wins left).");
         }
-        int cap = World.CITY_MAX_LEVEL[Math.max(1, map.city)];
-        for (Member m : save.party) {
-            if (m.hp > 0 && !(sparring && m.level >= cap)) {
-                int ups = m.gainExp(exp);
-                if (ups > 0) {
-                    lines.add("* " + displayName(m) + " grew to level " + m.level + "!");
-                }
-            }
-            if (sparring) {
-                m.stamina = Math.max(0, m.stamina - 5);
-            }
-        }
-        for (Member m : save.bench) {
-            if (!(sparring && m.level >= cap)) {
-                m.gainExp(exp / 2);
-            }
-        }
+
+        awardBattleExp(exp, sparring, lines);
+
         lines.add(0, "* Your party earned " + exp + " EXP each." + (save.bench.isEmpty() ? "" : " (Bench: half.)"));
         if (!sparring) {
             int coins = (boss ? 50 : 7) * totalLevel;
@@ -557,6 +548,30 @@ public class MapScene extends Scene {
         dialog.say(lines.toArray(new String[0]));
         if (save.flags.contains("boss:Larry") && save.flags.add("ending")) {
             dialog.then(this::finale);
+        }
+    }
+    
+    private static int sparringExp(int avgLevel) {
+        return 25 * avgLevel;
+    }
+
+    private void awardBattleExp(int exp, boolean sparring, List<String> lines) {
+        int cap = World.CITY_MAX_LEVEL[Math.max(1, map.city)];
+        for (Member m : save.party) {
+            if (m.hp > 0 && !(sparring && m.level >= cap)) {
+                int ups = m.gainExp(exp);
+                if (ups > 0) {
+                    lines.add("* " + displayName(m) + " grew to level " + m.level + "!");
+                }
+            }
+            if (sparring) {
+                m.stamina = Math.max(0, m.stamina - 5);
+            }
+        }
+        for (Member m : save.bench) {
+            if (!(sparring && m.level >= cap)) {
+                m.gainExp(exp / 2);
+            }
         }
     }
 

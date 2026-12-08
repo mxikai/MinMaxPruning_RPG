@@ -95,7 +95,7 @@ final class Buildings {
     // ---- Blacksmith: weapon +1 ... +5 -----------------------------------------------
 
     static int upgradeCost(Member m) {
-        return 50 * (m.weaponTier + 1);
+        return 10 + 10 * m.weaponTier;
     }
 
     private static void blacksmith(MapScene s) {
