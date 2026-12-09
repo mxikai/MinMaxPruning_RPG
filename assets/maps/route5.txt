@@ -5,11 +5,13 @@ level = 18-22
 encounters = 14 : Greg, Royal Blade, Royal Mage, Royal Medic, Royal Shieldguard
 exit 1 = republic_of_choco 2
 exit 2 = north_trondia 1
-sign 6 28 = Route 5. NORTH: North Trondia. (The checkpoint is broken now. Free passage!)
+lock 2 = boss:Commander Ironclaw ; North Trondia is closed. Beat Commander Ironclaw at the north checkpoint in the Republic of Choco.
+gate 7 1 = Royal Shieldguard ; 2
+sign 6 28 = Route 5. NORTH: North Trondia. Beat Commander Ironclaw at the Republic of Choco checkpoint to enter.
 sign 6 1 = Route 5. SOUTH: the Republic of Choco.
 chest 12 27 = dabloons 400
 chest 2 2 = bread 3
-npc 8 19 = Royal Shieldguard ; talk ; - ; I used to stop every cat crossing this bridge. | Ironclaw's gone. Honestly? I'm glad. Go on through.
+npc 8 19 = Royal Shieldguard ; talk ; - ; Ironclaw put me on bridge duty. | The guard at the north end checks who can enter North Trondia.
 ---
 TTTTTTT2TTTTTTT
 T.,,...=...,..T

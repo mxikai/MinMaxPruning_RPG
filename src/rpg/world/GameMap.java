@@ -42,6 +42,7 @@ import java.util.Map;
  *   npc X Y = Name ; talk ; - ; line one | line two
  *   npc X Y = Name ; recruit ; wins 2 ; line one | line two
  *   boss X Y = Warden Barnacle
+ *   gate X Y = Royal Shieldguard ; 2   (guard watches exit 2 while it is locked)
  *   start = X Y       (where a new game begins)
  *   intro = line | line            (said the first time you arrive)
  *   lock 2 = boss:Sheriff Scowl + boss:Larry ; message   (exit 2 stays shut
@@ -197,6 +198,12 @@ public final class GameMap {
             case "npc": {
                 String[] f = value.split(";");
                 npcs.add(new Npc(f[0].trim(), f[1].trim(), f[2].trim(), f[3].trim().split("\\s*\\|\\s*"),
+                        Integer.parseInt(l[1]), Integer.parseInt(l[2])));
+                break;
+            }
+            case "gate": {
+                String[] f = value.split(";", 2);
+                npcs.add(new Npc(f[0].trim(), "gate", f[1].trim(), new String[0],
                         Integer.parseInt(l[1]), Integer.parseInt(l[2])));
                 break;
             }

@@ -106,6 +106,9 @@ public class MapScene extends Scene {
         if (n.kind.equals("boss")) {
             return !save.flags.contains("boss:" + n.name);
         }
+        if (n.kind.equals("gate")) {
+            return !map.missingForLock(n.quest.charAt(0), save.flags).isEmpty();
+        }
         if (n.kind.equals("recruit")) {
             return !save.owns(n.name);
         }
@@ -121,9 +124,9 @@ public class MapScene extends Scene {
         return null;
     }
 
-    private boolean blocked(int x, int y) {
+    private boolean blockedTile(int x, int y) {
         long k = GameMap.key(x, y);
-        return !map.walkable(x, y) || npcAt(x, y) != null || map.signs.containsKey(k) || map.chests.containsKey(k);
+        return !map.walkable(x, y) || map.signs.containsKey(k) || map.chests.containsKey(k);
     }
 
     private String chestFlag(int x, int y) {
@@ -168,7 +171,12 @@ public class MapScene extends Scene {
             if (dx != 0) {
                 faceLeft = dx < 0;
             }
-            if (!blocked(tx + dx, ty + dy)) {
+            int nextX = tx + dx;
+            int nextY = ty + dy;
+            GameMap.Npc npc = npcAt(nextX, nextY);
+            if (npc != null && npc.kind.equals("gate")) {
+                talkTo(npc);
+            } else if (npc == null && !blockedTile(nextX, nextY)) {
                 dirX = dx;
                 dirY = dy;
                 moved = STEP_SPEED;
@@ -271,6 +279,10 @@ public class MapScene extends Scene {
     }
 
     private void talkTo(GameMap.Npc n) {
+        if (n.kind.equals("gate")) {
+            dialog.say(n.name + ": " + map.locks.get(n.quest.charAt(0))[1]);
+            return;
+        }
         if (n.kind.equals("boss")) {
             World.Boss boss = World.BOSSES.get(n.name);
             String warning = "* " + boss.name + " (Lv. " + boss.level + ")";
