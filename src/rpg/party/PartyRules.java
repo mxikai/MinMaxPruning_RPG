@@ -32,7 +32,14 @@ public final class PartyRules {
     /** Cat indices sorted by speed, fastest first (ties: player first). */
     public final int[] order;
 
+    private final double enemyDamageScale;
+
     public PartyRules(Cat[] players, Cat[] enemies) {
+        this(players, enemies, 1.0);
+    }
+
+    public PartyRules(Cat[] players, Cat[] enemies, double enemyDamageScale) {
+        this.enemyDamageScale = enemyDamageScale;
         numPlayers = players.length;
         cats = new Cat[players.length + enemies.length];
         System.arraycopy(players, 0, cats, 0, players.length);
@@ -130,8 +137,8 @@ public final class PartyRules {
                 }
                 break;
             case HEALER:
-                for (int t : hurtAllies) {
-                    if (t != me && !s.isLarryHexed(me)) {
+                if (!s.isLarryHexed(me)) {
+                    for (int t : hurtAllies) {
                         out.add(new Action(Action.Type.SKILL, t));
                     }
                 }
@@ -239,7 +246,8 @@ public final class PartyRules {
                         }
                     }
                 } else {                                    // Heal
-                    int amount = (int) Math.round(c.atk * 1.5 * c.trait.skill);
+                    double mult = a.target == me ? 1.0 : 1.5;
+                    int amount = (int) Math.round(c.atk * mult * c.trait.skill);
                     n.hp[a.target] = Math.min(cats[a.target].maxHp, n.hp[a.target] + amount);
                 }
                 break;
@@ -289,17 +297,19 @@ public final class PartyRules {
         Cat atk = cats[a];
         Cat def = cats[t];
         double dmg = power * DAMAGE_SCALE;
+        if (side(a) == ENEMY) {
+            dmg *= enemyDamageScale;
+        }
         if (!ignoreDef) {
             // armor grows with the attacker's level too, so defense matters
             // the same amount at level 5 and at level 35
             double pierce = 20.0 * (1 + 0.08 * (atk.level - 1));
             dmg *= pierce / (pierce + def.def);
         }
-        if (atk.cls.beats(def.cls)) {
-            dmg *= 1.5;                       // counter loop
-        }
         if (atk.hunts.contains(def.cls)) {
-            dmg *= 2.0;                       // boss hunts this class
+            dmg *= 2.0;                       // boss hunt replaces the class counter
+        } else if (atk.cls.beats(def.cls)) {
+            dmg *= 1.5;                       // counter loop
         }
         if (atk.trait == Trait.SCRAPPY && s.hp[a] * 2 < atk.maxHp) {
             dmg *= Trait.SCRAPPY_BONUS;

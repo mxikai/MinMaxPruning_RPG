@@ -460,7 +460,7 @@ public class MapScene extends Scene {
         for (int i = 0; i < foes.length; i++) {
             hp[party.size() + i] = foes[i].maxHp;
         }
-        PartyRules rules = new PartyRules(players, foes);
+        PartyRules rules = new PartyRules(players, foes, sparring ? 0.75 : 1.0);
         if (!rules.sideAlive(rules.start(hp, 0), PartyRules.PLAYER)) {
             dialog.say("* Everyone in your party is knocked out! Rest at an inn first.");
             return;

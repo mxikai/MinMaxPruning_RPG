@@ -45,7 +45,7 @@ public final class Cat {
         double grow = 1 + 0.08 * (level - 1);     // +8% per level
         double weapon = 1 + 0.10 * weaponTier;    // +10% attack per upgrade
         this.maxHp = (int) Math.round(cls.baseHp * grow * trait.hp * bossSize);
-        this.atk = (int) Math.round(cls.baseAtk * grow * weapon * trait.atk * Math.sqrt(bossSize));
+        this.atk = (int) Math.round(cls.baseAtk * grow * weapon * trait.atk);
         this.def = (int) Math.round(cls.baseDef * grow * trait.def);
         this.spd = (int) Math.round(cls.baseSpd * grow * trait.spd);
     }

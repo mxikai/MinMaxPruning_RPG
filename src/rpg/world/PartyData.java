@@ -11,7 +11,6 @@ import java.util.Set;
 public final class PartyData {
 
     public static final int PARTY_SIZE = 4;
-    public static final int EXP_POTION_WINS = 3;
 
     /** Up to 4 cats who fight, in party menu order. */
     public final List<Member> party = new ArrayList<>();

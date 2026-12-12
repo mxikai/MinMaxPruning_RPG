@@ -75,21 +75,29 @@ final class Buildings {
                         save.bread++;
                         s.dialog().say("* You bought Bread! (Bread: " + save.bread + ")").then(() -> shop(s));
                     } else if (c == 1) {
-                        if (save.expBoostWins > 0) {
-                            s.dialog().say("Shopkeeper: Your EXP Potion still has " + save.expBoostWins
-                                    + " wild wins left. Come back when it wears off.").then(() -> shop(s));
-                        } else if (save.dabloons < potionPrice) {
+                        if (save.dabloons < potionPrice) {
                             s.dialog().say("Shopkeeper: Not enough Dabloons, friend.").then(() -> shop(s));
-                        } else {
-                            save.dabloons -= potionPrice;
-                            save.expBoostWins = PartyData.EXP_POTION_WINS;
-                            s.dialog().say("* Your party drinks the EXP Potion!",
-                                    "* +50% EXP for your next " + PartyData.EXP_POTION_WINS + " wins in the wild.")
-                                    .then(() -> shop(s));
+                            return;
                         }
+
+                        save.dabloons -= potionPrice;
+                        List<String> lines = new ArrayList<>();
+                        lines.add("* +50% of a level to your party. Bench cats get half that.");
+
+                        for (Member cat : save.party) {
+                            int exp = cat.expToNext() / 2;
+                            if (cat.gainExp(exp) > 0) {
+                                lines.add("* " + cat.name + " grew to level " + cat.level + "!");
+                            }
+                        }
+                        for (Member cat : save.bench) {
+                            cat.gainExp(cat.expToNext() / 4);
+                        }
+
+                        s.dialog().say(lines.toArray(new String[0])).then(() -> shop(s));
                     }
                 }, "Bread (" + breadPrice + "D)  +40% HP",
-                        "EXP Potion (" + potionPrice + "D)  +50% EXP", "Leave");
+                        "EXP Potion (" + potionPrice + "D)  Instant EXP", "Leave");
     }
 
     // ---- Blacksmith: weapon +1 ... +5 -----------------------------------------------
