@@ -57,6 +57,8 @@ public class PartyMenuScene extends Scene {
             }
         } else if (e.getKeyCode() == KeyEvent.VK_B && swapFrom < 0) {
             giveBread(all().get(sel));
+        } else if (e.getKeyCode() == KeyEvent.VK_E && swapFrom < 0) {
+            giveExpPotion(all().get(sel));
         } else if (isConfirm(e)) {
             if (swapFrom < 0) {
                 swapFrom = sel;
@@ -87,6 +89,21 @@ public class PartyMenuScene extends Scene {
             cat.hp += restored;
             save.bread--;
             note = cat.name + " ate Bread and recovered " + restored + " HP.";
+        }
+    }
+
+        private void giveExpPotion(Member cat) {
+        if (save.expPotions <= 0) {
+            note = "You're out of EXP Potions.";
+            return;
+        }
+
+        save.expPotions--;
+        int exp = cat.expToNext() / 2;
+        if (cat.gainExp(exp) > 0) {
+            note = cat.name + " gained " + exp + " EXP and reached Lv " + cat.level + "!";
+        } else {
+            note = cat.name + " gained " + exp + " EXP.";
         }
     }
 
@@ -127,7 +144,10 @@ public class PartyMenuScene extends Scene {
         g.setColor(new Color(24, 20, 34));
         g.fillRect(0, 0, Game.WIDTH, Game.HEIGHT);
         Ui.text(g, "YOUR CATS", 8, 4, Ui.FONT, Ui.YELLOW);
-        Ui.text(g, save.dabloons + " Dabloons   Bread x" + save.bread, 140, 6, Ui.SMALL, Color.WHITE);
+
+        String inventory = save.dabloons + " Dabloons   Bread x" + save.bread
+                + "   EXP Potions x" + save.expPotions;
+        Ui.text(g, inventory, 312 - Ui.width(g, inventory, Ui.SMALL), 6, Ui.SMALL, Color.WHITE);
 
         // list
         List<Member> list = all();
@@ -176,7 +196,7 @@ public class PartyMenuScene extends Scene {
                 active ? Ui.GREEN : Ui.GREY);
 
         Ui.text(g, note, 8, 217, Ui.SMALL, Ui.ORANGE);
-        String controls = swapFrom < 0 ? "Up/Down choose   Z swap   B Give Bread   X back"
+        String controls = swapFrom < 0 ? "Up/Down choose   Z swap   B Bread   E Give EXP Potion   X back"
                 : "Up/Down choose   Z confirm swap   X cancel";
         Ui.text(g, controls, 8, 230, Ui.SMALL, Ui.GREY);
     }

@@ -19,6 +19,7 @@ public final class PartyData {
 
     public int dabloons = 100;
     public int bread = 2;
+    public int expPotions;
     /** Wild wins left on the current EXP Potion. Zero means no active boost. */
     public int expBoostWins;
 

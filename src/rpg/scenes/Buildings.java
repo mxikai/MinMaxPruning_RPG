@@ -62,44 +62,62 @@ final class Buildings {
 
     private static void shop(MapScene s) {
         PartyData save = s.save();
-        int breadPrice = city(s) <= 3 ? 25 : 35;
-        int potionPrice = city(s) <= 3 ? 35 : 50;
+        String[] items = {"Bread", "EXP Potion", "Party EXP Potion"};
+        int[] prices = {city(s) <= 3 ? 25 : 35, 35, 100};
+
         s.dialog().say("Shopkeeper: What can I get you? (You have " + save.dabloons + " Dabloons.)")
                 .ask(c -> {
-                    if (c == 0) {
-                        if (save.dabloons < breadPrice) {
-                            s.dialog().say("Shopkeeper: Not enough Dabloons, friend.");
-                            return;
-                        }
-                        save.dabloons -= breadPrice;
-                        save.bread++;
-                        s.dialog().say("* You bought Bread! (Bread: " + save.bread + ")").then(() -> shop(s));
-                    } else if (c == 1) {
-                        if (save.dabloons < potionPrice) {
-                            s.dialog().say("Shopkeeper: Not enough Dabloons, friend.").then(() -> shop(s));
-                            return;
-                        }
-
-                        save.dabloons -= potionPrice;
-                        List<String> lines = new ArrayList<>();
-                        lines.add("* +50% of a level to your party. Bench cats get half that.");
-
-                        for (Member cat : save.party) {
-                            int exp = cat.expToNext() / 2;
-                            if (cat.gainExp(exp) > 0) {
-                                lines.add("* " + cat.name + " grew to level " + cat.level + "!");
-                            }
-                        }
-                        for (Member cat : save.bench) {
-                            cat.gainExp(cat.expToNext() / 4);
-                        }
-
-                        s.dialog().say(lines.toArray(new String[0])).then(() -> shop(s));
+                    if (c == items.length) {
+                        return;
                     }
-                }, "Bread (" + breadPrice + "D)  +40% HP",
-                        "EXP Potion (" + potionPrice + "D)  Instant EXP", "Leave");
+                    int price = prices[c];
+                    int limit = Math.min(99, save.dabloons / price);
+                    if (limit == 0) {
+                        s.dialog().say("Shopkeeper: Not enough Dabloons, friend.").then(() -> shop(s));
+                        return;
+                    }
+                    s.dialog().say("Buy " + items[c] + "? " + price + " Dabloons each.")
+                            .askQuantity(price, limit, quantity -> buyShopItem(s, c, price, quantity));
+                }, "Bread (" + prices[0] + "D)  +40% HP",
+                        "EXP Potion (35D)  One cat", "Party EXP Potion (100D)  Use now", "Leave");
     }
 
+    private static void buyShopItem(MapScene s, int item, int price, int quantity) {
+        if (quantity == 0) {
+            shop(s);
+            return;
+        }
+
+        PartyData save = s.save();
+        save.dabloons -= price * quantity;
+        if (item == 0) {
+            save.bread += quantity;
+            s.dialog().say("* Bought Bread x" + quantity + ".").then(() -> shop(s));
+        } else if (item == 1) {
+            save.expPotions += quantity;
+            s.dialog().say("* Bought EXP Potion x" + quantity + ". Press E in the party menu.")
+                    .then(() -> shop(s));
+        } else {
+            List<String> lines = new ArrayList<>();
+            lines.add("* Your cats used " + quantity + " Party EXP Potion(s).");
+            for (Member cat : save.party) {
+                int before = cat.level;
+                for (int i = 0; i < quantity; i++) {
+                    cat.gainExp(cat.expToNext() / 2);
+                }
+                if (cat.level > before) {
+                    lines.add("* " + cat.name + " grew to level " + cat.level + "!");
+                }
+            }
+            for (Member cat : save.bench) {
+                for (int i = 0; i < quantity; i++) {
+                    cat.gainExp(cat.expToNext() / 4);
+                }
+            }
+            s.dialog().say(lines.toArray(new String[0])).then(() -> shop(s));
+        }
+    }
+    
     // ---- Blacksmith: weapon +1 ... +5 -----------------------------------------------
 
     static int upgradeCost(Member m) {
