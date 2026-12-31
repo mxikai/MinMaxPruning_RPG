@@ -48,6 +48,15 @@ Purrvolution is a reimagining of my original high school text-based Java RPG, de
 
 ## 🚀 Installation and Setup
 
+### Quick Start (Windows)
+
+1. Download and extract the repository.
+2. Ensure JDK 11 or newer is installed.
+3. Double-click `run.bat`.
+4. Wait for the game to compile and launch automatically.
+
+No IDE or manual compilation is required.
+
 ### Requirements
 
 - Java Development Kit (JDK) 11 or higher
